@@ -10,6 +10,9 @@
     portugues: { id: "portugues-concursos", nome: "Português para concursos", chave: "PORTUGUES", valor: 29.9 },
     "virada-da-nutri": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "virada-da-nutri-2": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
+    "virada-da-nutri-3": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
+    "virada-da-nutri-4": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
+    "virada-da-nutri-5": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "gravacao-virada-da-nutri": { id: "gravacao-virada-nutri", nome: "Gravação da Virada da Nutri", chave: "GRAVACAO", valor: 97 },
   };
   const POR_CHECKOUT = {
