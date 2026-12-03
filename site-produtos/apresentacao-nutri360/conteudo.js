@@ -37,8 +37,6 @@ window.OFERTA = {
     ] }
   ],
 
-  moduloExtra: { rotulo: "Módulo extra", nome: "Edital do Maranhão", texto: "Também vamos criar um módulo para adequar ao edital do Maranhão." },
-
   valores: [
     { nome: "Núbia, a nossa IA de rotina e cronograma", detalhe: "R$ 30 por mês", valor: 360 },
     { nome: "Apostila SUS Descomplicado", valor: 37.9 },
