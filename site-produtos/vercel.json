@@ -18,6 +18,11 @@
   ],
   "redirects": [
     {
+      "source": "/wasuporte",
+      "destination": "https://wa.me/5511972616417",
+      "permanent": false
+    },
+    {
       "source": "/black-02-11",
       "destination": "/black",
       "permanent": false
