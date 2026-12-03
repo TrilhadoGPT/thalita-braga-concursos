@@ -178,8 +178,15 @@ ul, ol { list-style: none; }
 @keyframes modulo { from { opacity: 0; transform: translateX(120px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
 
 /* fases de liberação */
-.trilha h3 { position: relative; font-family: var(--serif); font-weight: 400; font-size: 66px; line-height: 1.05; padding: 80px 48px 0; text-wrap: balance; }
-.trilha p { position: relative; font-size: 40px; line-height: 1.35; font-weight: 500; padding: 28px 48px 0; text-wrap: balance; }
+.trilha h3 { position: relative; font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 1.05; padding: 66px 48px 0; text-wrap: balance; }
+.trilha p { position: relative; font-size: 34px; line-height: 1.3; font-weight: 500; padding: 22px 48px 0; text-wrap: balance; }
+.trilha p.fecho { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.12; padding-top: 44px; }
+.bonus-fase { position: relative; display: grid; gap: 12px; padding: 24px 40px 0 48px; }
+.bonus-fase li { position: relative; padding-left: 30px; font-size: 27px; line-height: 1.25; font-weight: 700; }
+.bonus-fase li::before { content: ""; position: absolute; left: 0; top: 10px; width: 15px; height: 15px; border-radius: 4px; background: var(--coral); }
+.bonus-fase.creme-t li::before { background: var(--lima); }
+.on .bonus-fase li { animation: item-fase .45s var(--ease) both; animation-delay: calc(.4s + var(--i) * .14s); }
+@keyframes item-fase { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 .medidor { position: absolute; left: 48px; right: 48px; bottom: 54px; display: flex; gap: 12px; }
 .medidor i { flex: 1; height: 34px; border-radius: 8px; background: rgba(16,59,48,.16); overflow: hidden; position: relative; }
 .medidor.claro i { background: rgba(243,233,208,.2); }
@@ -189,7 +196,7 @@ ul, ol { list-style: none; }
 .on .medidor i.c:nth-child(2)::after { animation-delay: .75s; }
 .on .medidor i.c:nth-child(3)::after { animation-delay: 1.05s; }
 @keyframes medir { from { transform: scaleX(0); } }
-.regua-garantia { left: 110px; top: 862px; width: 530px; height: 70px; border: solid var(--lima); border-width: 0 6px 6px; display: flex; align-items: flex-end; justify-content: center; }
+.regua-garantia { left: 110px; top: 908px; width: 530px; height: 54px; border: solid var(--lima); border-width: 0 6px 6px; display: flex; align-items: flex-end; justify-content: center; }
 .regua-garantia span { transform: translateY(62px); white-space: nowrap; color: var(--lima); font-weight: 700; font-size: 30px; }
 
 /* radar */
@@ -259,6 +266,7 @@ ul, ol { list-style: none; }
 .valores .fio { flex: 1; border-bottom: 4px dotted rgba(16,59,48,.28); transform: translateY(8px); }
 .valor { font-family: var(--cond); font-weight: 800; font-size: 42px; color: var(--verde); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .valor .sem { font-size: 30px; text-transform: uppercase; }
+.valor .sem.destaque { font-size: 36px; color: #c8341f; letter-spacing: .04em; }
 .primeiros { left: 1330px; top: 160px; width: 480px; height: 588px; display: flex; flex-direction: column; gap: 12px; }
 .primeiros h3 { font-family: var(--mao); font-weight: 700; font-size: 46px; color: var(--lima); text-align: center; line-height: 1; padding-bottom: 2px; }
 .primeiros article { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 0 30px; border-radius: 12px; background: var(--salmao); box-shadow: 0 12px 20px rgba(0,0,0,.28); }
@@ -288,8 +296,11 @@ ul, ol { list-style: none; }
 
 /* preço */
 .preco { display: flex; justify-content: center; align-items: flex-start; color: var(--verde); font-family: var(--cond); font-weight: 800; line-height: .86; }
-.preco small { font-size: 110px; margin: 26px 24px 0 0; }
-.preco b { font-size: 480px; font-variant-numeric: tabular-nums; }
+.preco small { font-size: 110px; margin: 78px 40px 0 0; }
+.preco { height: 414px; }
+.preco b { display: flex; align-self: center; font-size: 350px; font-variant-numeric: tabular-nums; }
+.preco b i { font-style: normal; text-align: center; white-space: pre; }
+.preco b .casa { width: 1ch; }
 .parcela { font-family: var(--serif); font-size: 78px; text-align: center; color: var(--verde); }
 .selo { width: 270px; height: 270px; border-radius: 50%; background: var(--coral); color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 800; text-transform: uppercase; outline: 4px dashed var(--branco); outline-offset: -18px; box-shadow: 0 18px 28px rgba(0,0,0,.3); z-index: 4; }
 .selo b { font-size: 82px; line-height: 1; } .selo span { font-size: 36px; }
@@ -305,12 +316,14 @@ ul, ol { list-style: none; }
 .premios .quem { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1.05; white-space: nowrap; }
 .premios article:nth-child(1) .quem { color: var(--lima); }
 .premios strong { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 1.08; text-wrap: balance; }
+.premios strong.longo { font-size: 48px; }
 .premios em { font-style: normal; font-size: 30px; font-weight: 600; line-height: 1.3; }
 body.revisao .premios .so-revisao { display: block; }
 
 /* despedida */
-.despedida { left: 210px; top: 330px; width: 1500px; text-align: center; font-family: var(--mao); font-weight: 700; font-size: 180px; line-height: 1.1; color: var(--lima); text-wrap: balance; }
-.slide.atual .despedida { animation: escrever 1.8s ease-out both .45s; }
+.despedida { left: 260px; top: 360px; width: 1400px; text-align: center; font-size: 150px; line-height: 1.12; color: var(--creme); }
+.despedida span { color: var(--lima); }
+.slide.atual .despedida { animation: subir .8s var(--ease) both .4s; }
 
 /* revisão: propostas a confirmar */
 body.revisao .p { font-weight: 800; text-decoration: underline; text-decoration-color: #d5281b; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }

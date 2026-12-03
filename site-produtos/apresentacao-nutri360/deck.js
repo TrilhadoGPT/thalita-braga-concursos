@@ -61,7 +61,9 @@
   const premios = document.getElementById("premios");
   cfg.primeiros.forEach((item, n) => {
     const art = revelar(novo("article", "peca"), n + 1, "degrau");
-    art.append(novo("b", "medalha", item.selo), novo("span", "quem", item.quem), novo("strong", item.pendente ? "p" : "", item.nome));
+    const premio = novo("strong", item.pendente ? "p" : "", item.nome);
+    if (item.nome.length > 36) premio.classList.add("longo");
+    art.append(novo("b", "medalha", item.selo), novo("span", "quem", item.quem), premio);
     if (item.detalhe) art.append(novo("em", "", item.detalhe));
     premios.append(art);
   });
@@ -72,7 +74,7 @@
   function etiquetaValor(item) {
     const el = novo("span", "valor");
     if (temValor(item.valor)) el.textContent = reais(item.valor);
-    else el.append(novo("span", "sem", item.rotulo || "Bônus exclusivos"));
+    else el.append(novo("span", item.destaque ? "sem destaque" : "sem", item.rotulo || "Bônus exclusivos"));
     return el;
   }
   const listaValores = document.getElementById("valores");
@@ -215,6 +217,50 @@
     el._fim = setTimeout(() => (el.textContent = fmt(alvo)), dur + 150);
   }
 
+  /* ---------- preço: a soma aparece grande, sem risco, e cai até o valor final ---------- */
+  const preco = document.querySelector(".preco");
+  const numeroPreco = preco.querySelector("[data-final]");
+  let tempos = [], quadroPreco = 0;
+  function pararPreco() {
+    tempos.forEach(clearTimeout);
+    tempos = [];
+    cancelAnimationFrame(quadroPreco);
+  }
+  // cada casa tem um lugar fixo: o que some na queda fica invisível, sem puxar o resto
+  const doisDigitos = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const casas = [...doisDigitos(soma)].map((c) => novo("i", /\d/.test(c) ? "casa" : "sinal", c));
+  numeroPreco.replaceChildren(...casas);
+  function escreverPreco(v) {
+    const texto = doisDigitos(v).padStart(casas.length);
+    casas.forEach((el, i) => {
+      const vazia = texto[i] === " ";
+      el.style.visibility = vazia ? "hidden" : "";
+      if (!vazia) el.textContent = texto[i];
+    });
+    numeroPreco.setAttribute("aria-label", texto.trim());
+  }
+  function derrubarPreco() {
+    const final = +numeroPreco.dataset.final;
+    const chegar = () => {
+      cancelAnimationFrame(quadroPreco);
+      escreverPreco(final);
+    };
+    pararPreco();
+    escreverPreco(soma);
+    tempos.push(setTimeout(() => {
+      const ini = performance.now(), dur = 1800;
+      const f = (agora) => {
+        const t = Math.min(1, (agora - ini) / dur);
+        const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        escreverPreco(soma + (final - soma) * k);
+        if (t < 1) quadroPreco = requestAnimationFrame(f);
+        else chegar();
+      };
+      quadroPreco = requestAnimationFrame(f);
+      tempos.push(setTimeout(chegar, dur + 200));
+    }, 900));
+  }
+
   /* ---------- roda 360 da abertura ---------- */
   const angulo = document.getElementById("angulo");
   const telaAbertura = angulo.closest(".slide");
@@ -239,7 +285,9 @@
       const deve = +e.dataset.step <= passo;
       const estava = e.classList.contains("on");
       e.classList.toggle("on", deve);
+      if (e === preco && !deve) pararPreco();
       if (deve && !estava) {
+        if (e === preco) derrubarPreco();
         const n = e.matches("[data-conta]") ? e : e.querySelector("[data-conta]");
         if (n) contar(n);
       }
