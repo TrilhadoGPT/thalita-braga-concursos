@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/apresentacao-nutri360/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nutri360 · Apresentação da oferta</title>
+<link rel="icon" href="assets/mentor-nutri-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="palco">
+
+<main id="viewport" aria-live="polite">
+<div id="stage">
+
+  <section class="slide mesa-verde" data-nome="Nutri360">
+    <h1 class="titulo nome-produto" style="left:104px;top:300px;width:820px">Nutri<span>360</span></h1>
+    <p class="chamada" style="left:114px;top:562px;width:720px">Todos os ângulos da sua preparação para os concursos de Nutrição.</p>
+    <div class="roda" style="left:1060px;top:230px" aria-hidden="true">
+      <svg viewBox="0 0 620 620"><circle class="anel-fundo" cx="310" cy="310" r="235"/><circle class="arco" cx="310" cy="310" r="235" pathLength="100" transform="rotate(-90 310 310)"/></svg>
+      <b id="angulo">0°</b>
+    </div>
+    <span class="peca raio" data-step="1" data-fx="colar" style="left:1220px;top:164px;--rot:-1.5deg">Videoaulas</span>
+    <span class="peca raio salmao-r" data-step="1" data-fx="colar" style="left:1462px;top:264px;--rot:2deg">Apostilas e resumos</span>
+    <span class="peca raio lima-r" data-step="2" data-fx="colar" style="left:1554px;top:494px;--rot:-1.8deg">Simulados</span>
+    <span class="peca raio" data-step="2" data-fx="colar" style="left:1462px;top:724px;--rot:1.4deg">Questões por banca</span>
+    <span class="peca raio salmao-r" data-step="3" data-fx="colar" style="left:1220px;top:824px;--rot:-1.2deg">Aulas ao vivo</span>
+    <span class="peca raio lima-r" data-step="3" data-fx="colar" style="left:978px;top:724px;--rot:1.9deg">Rotina com a Núbia</span>
+    <span class="peca raio" data-step="4" data-fx="colar" style="left:886px;top:494px;--rot:-1.6deg">Radar de concursos</span>
+    <span class="peca raio salmao-r" data-step="4" data-fx="colar" style="left:978px;top:264px;--rot:1.3deg">Suporte</span>
+  </section>
+
+  <section class="slide mesa-creme" data-nome="O que você recebe">
+    <h2 class="titulo verde" style="left:110px;top:64px;width:1600px;font-size:104px">O que você recebe</h2>
+
+    <article class="peca objeto" data-step="1" data-fx="colar" style="left:100px;top:236px;width:830px;height:300px;--rot:-1.2deg">
+      <div class="papel verde cheio"></div>
+      <div class="tela-video" aria-hidden="true"><span class="play"></span><span class="barra"><i></i></span></div>
+      <div class="legenda creme-t"><h3>Aulas de Nutrição no seu horário</h3></div>
+    </article>
+
+    <article class="peca objeto" data-step="2" data-fx="colar" style="left:990px;top:230px;width:830px;height:300px;--rot:1.1deg">
+      <div class="papel branco cheio"></div>
+      <div class="pilha" aria-hidden="true"><b></b><b></b><b><em>Apostila</em><s></s><s></s><s></s></b></div>
+      <div class="legenda"><h3>Apostila de cada aula</h3></div>
+    </article>
+
+    <article class="peca objeto" data-step="3" data-fx="colar" style="left:112px;top:566px;width:830px;height:300px;--rot:1deg">
+      <div class="papel lima cheio"></div>
+      <div class="adesivo" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
+      <div class="legenda"><h3>Resumo de revisão</h3></div>
+    </article>
+
+    <article class="peca objeto" data-step="4" data-fx="colar" style="left:984px;top:560px;width:830px;height:300px;--rot:-1.3deg">
+      <div class="papel salmao cheio"></div>
+      <ul class="gabarito" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li></ul>
+      <div class="legenda"><h3>Simulado</h3></div>
+    </article>
+
+    <article class="peca faixa-suporte" data-step="5" data-fx="colar" style="left:100px;top:904px;width:1720px;height:136px;--rot:-.3deg">
+      <div class="papel verde cheio"></div>
+      <div class="balaozinho" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h3>Suporte</h3>
+    </article>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="25 módulos">
+    <h2 class="titulo creme-t" style="left:110px;top:56px;width:1200px;font-size:100px">25 módulos em 5 blocos</h2>
+    <div class="contador" aria-label="Módulos mostrados"><b id="qtd-mod">0</b><span>de 25</span></div>
+    <ol id="trilho" class="trilho"></ol>
+    <div id="paineis" class="paineis"></div>
+  </section>
+
+  <section class="slide mesa-creme" data-nome="Bônus: acompanhamento">
+    <h2 class="titulo verde" style="left:110px;top:60px;width:1700px;font-size:96px">Bônus até o carrinho fechar</h2>
+
+    <article class="peca bonus" data-step="1" data-fx="colar" style="left:100px;top:260px;width:760px;height:340px;--rot:-1.4deg">
+      <div class="papel branco cheio"></div><div class="fita fita-lima mini"></div>
+      <div class="fitas-aula" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h3>As aulas de segunda para rever</h3><p>As gravações das aulas ao vivo.</p>
+    </article>
+
+    <article class="peca bonus" data-step="2" data-fx="colar" style="left:112px;top:650px;width:760px;height:360px;--rot:1.3deg">
+      <div class="papel salmao cheio"></div><div class="fita fita-grade mini"></div>
+      <h3>Encontros ao vivo periódicos</h3><p>Só do preparatório, com gravação.</p>
+      <div class="mini-cal" aria-hidden="true"><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i></div>
+    </article>
+
+    <article class="peca bonus nubia" data-step="3" data-fx="colar" style="left:940px;top:255px;width:880px;height:765px;--rot:-.5deg">
+      <div class="papel verde cheio"></div><div class="fita fita-coral mini"></div>
+      <h3 class="creme-t">Núbia</h3>
+      <p class="creme-t">A nossa IA para estruturar sua rotina e seu cronograma de estudos.</p>
+      <div class="conversa">
+        <div class="peca balao eu" data-step="4" data-fx="subir">Trabalho o dia todo e consigo estudar à noite.</div>
+        <div class="peca balao ela" data-step="5" data-fx="subir">Me conta quais noites e quanto tempo você tem. Vou montar a sua semana.</div>
+        <div class="peca semana" data-step="6" data-fx="subir" aria-label="Ilustração de uma semana montada"><span>seg<i></i></span><span>ter<i></i></span><span>qua<i></i></span><span>qui<i></i></span><span class="livre">sex</span><span>sáb<i></i></span><span class="livre">dom</span></div>
+      </div>
+      <small class="ilustra">conversa ilustrativa</small>
+    </article>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="Bônus: material e questões">
+    <h2 class="titulo creme-t" style="left:110px;top:60px;width:1700px;font-size:96px">Bônus</h2>
+
+    <div class="peca livro" data-step="1" data-fx="livro" style="left:120px;top:270px;--rot:-3deg"><b>Apostila</b><strong>SUS Descomplicado</strong></div>
+    <div class="peca livro coral" data-step="2" data-fx="livro" style="left:520px;top:300px;--rot:2.4deg"><b>Apostila de</b><strong>Português</strong></div>
+
+    <article class="peca bonus" data-step="3" data-fx="colar" style="left:960px;top:270px;width:860px;height:300px;--rot:1.1deg">
+      <div class="papel creme cheio"></div><div class="fita fita-lima mini"></div>
+      <h3>Simulados para treinar</h3><p>Para testar o que você estudou.</p>
+    </article>
+
+    <article class="peca numero" data-step="4" data-fx="colar" style="left:960px;top:610px;width:420px;height:390px;--rot:-1.6deg">
+      <div class="papel lima cheio"></div>
+      <b data-conta="2970">2.970</b><p>questões da FGV, por disciplina e com gabarito</p>
+    </article>
+    <article class="peca numero" data-step="5" data-fx="colar" style="left:1400px;top:622px;width:420px;height:390px;--rot:1.7deg">
+      <div class="papel salmao cheio"></div>
+      <b data-conta="991">991</b><p>questões da Cesgranrio, por disciplina e com gabarito</p>
+    </article>
+
+    <p class="peca mao clara" data-step="6" data-fx="escrever" style="left:130px;top:930px;width:760px">Chegam depois de 7 dias.</p>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="Bônus: radar de concursos">
+    <div class="peca etiqueta" style="left:110px;top:170px;width:270px;height:116px;--rot:-3deg"><div class="papel salmao cheio"></div><p>Bônus</p></div>
+    <h2 class="titulo creme-t" style="left:110px;top:350px;width:880px;font-size:108px">Radar de concursos em todo o <mark class="marca on-load escura">território nacional</mark></h2>
+    <div class="peca radar" data-step="1" data-fx="colar" style="left:1030px;top:140px" aria-hidden="true">
+      <svg class="mapa-br" viewBox="0 0 780 780"><path d="M289.2 61.2 L292.6 74.2 L297.6 80.9 L299.3 89.3 L294.2 109.4 L297.6 126.2 L311.0 129.6 L317.8 127.9 L334.6 121.2 L351.4 117.0 L361.4 109.4 L378.2 111.1 L396.7 111.1 L411.8 112.8 L421.9 96.0 L433.7 77.5 L442.1 82.6 L443.8 99.4 L457.2 119.5 L462.2 129.6 L447.1 146.4 L438.7 153.1 L453.8 151.4 L474.0 153.1 L485.8 161.5 L511.0 161.5 L527.8 168.2 L547.9 176.6 L554.6 191.8 L571.4 190.1 L595.0 196.8 L611.8 198.5 L630.2 197.6 L653.8 211.9 L672.2 230.4 L692.4 234.6 L707.5 237.1 L711.7 253.9 L715.9 269.0 L714.7 285.0 L709.2 299.3 L700.8 312.7 L689.0 325.3 L677.3 334.6 L665.5 353.0 L653.8 368.2 L645.4 381.6 L645.4 398.4 L647.0 418.6 L642.0 438.7 L637.0 455.5 L632.8 479.0 L623.5 490.8 L612.6 507.6 L611.8 519.4 L595.0 535.3 L574.8 536.2 L551.3 539.5 L537.8 549.6 L521.0 553.8 L500.9 566.4 L489.1 578.2 L483.2 591.6 L485.8 611.8 L480.7 628.6 L465.6 642.8 L457.2 660.5 L443.8 677.3 L425.3 690.7 L415.2 705.8 L403.9 716.8 L401.8 705.8 L408.5 699.1 L396.7 688.2 L383.3 678.1 L366.5 668.0 L359.8 667.2 L346.3 655.4 L332.9 657.1 L341.3 650.4 L353.0 638.6 L364.8 626.9 L378.2 613.4 L396.7 605.9 L399.2 590.8 L395.0 580.7 L383.3 579.8 L387.5 554.6 L376.6 552.5 L369.0 552.1 L366.5 530.3 L353.0 521.0 L327.8 521.0 L327.8 500.9 L323.6 488.3 L329.5 469.0 L334.6 455.5 L329.5 443.8 L319.4 440.4 L319.4 423.6 L289.2 422.8 L284.2 403.4 L287.5 395.0 L284.2 381.6 L274.1 376.6 L257.3 371.5 L245.5 364.8 L220.3 359.8 L208.6 349.7 L202.7 331.2 L201.8 312.7 L181.7 316.1 L158.2 329.5 L144.7 334.6 L131.3 333.7 L114.5 334.6 L114.5 309.4 L87.6 317.8 L84.2 309.4 L70.8 307.7 L75.8 299.3 L61.6 280.8 L57.5 275.8 L72.5 259.0 L70.8 252.2 L75.8 237.1 L92.6 225.4 L109.4 222.8 L125.4 220.8 L134.6 175.0 L131.3 158.2 L123.7 140.5 L138.0 138.8 L127.1 132.1 L127.1 121.2 L154.8 120.4 L159.8 120.4 L173.3 129.6 L177.5 129.1 L186.7 137.2 L200.2 133.8 L211.9 127.1 L222.0 124.6 L235.4 112.8 L225.4 107.8 L222.0 97.7 L225.4 84.2 L213.6 79.2 L230.4 84.2 L245.5 84.2 L247.2 80.9 L270.7 74.2 L282.5 67.4 L280.0 62.4 Z"/></svg>
+      <span class="anel a1"></span><span class="anel a2"></span><span class="anel a3"></span>
+      <span class="eixo h"></span><span class="eixo v"></span>
+      <span class="varredura"></span>
+      <i style="left:281px;top:106px;--d:0.00s"></i>
+      <i style="left:293px;top:202px;--d:0.91s"></i>
+      <i style="left:424px;top:133px;--d:1.82s"></i>
+      <i style="left:484px;top:187px;--d:0.26s"></i>
+      <i style="left:553px;top:210px;--d:1.17s"></i>
+      <i style="left:582px;top:244px;--d:2.08s"></i>
+      <i style="left:640px;top:230px;--d:0.52s"></i>
+      <i style="left:689px;top:267px;--d:1.43s"></i>
+      <i style="left:639px;top:351px;--d:2.34s"></i>
+      <i style="left:489px;top:321px;--d:0.78s"></i>
+      <i style="left:235px;top:308px;--d:1.69s"></i>
+      <i style="left:148px;top:306px;--d:0.13s"></i>
+      <i style="left:358px;top:408px;--d:1.04s"></i>
+      <i style="left:496px;top:415px;--d:1.95s"></i>
+      <i style="left:387px;top:496px;--d:0.39s"></i>
+      <i style="left:563px;top:481px;--d:1.30s"></i>
+      <i style="left:508px;top:533px;--d:2.21s"></i>
+      <i style="left:464px;top:570px;--d:0.65s"></i>
+      <i style="left:417px;top:644px;--d:1.56s"></i>
+    </div>
+  </section>
+
+  <section class="slide mesa-creme" data-nome="Quem chega primeiro">
+    <h2 class="titulo verde" style="left:110px;top:56px;width:1700px;font-size:96px">Quem chega primeiro ganha mais</h2>
+    <p class="corpo" style="left:112px;top:186px;width:1200px">Vale a ordem do pagamento aprovado, no Pix ou no cartão.</p>
+    <div id="premios" class="premios"></div>
+    <p class="peca mao centro" id="leva-tres" data-step="4" data-fx="escrever" style="left:110px;top:956px;width:1700px">Quem compra primeiro leva os três.</p>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="Quando cada parte chega">
+    <h2 class="titulo creme-t" style="left:110px;top:56px;width:1700px;font-size:100px">Quando cada parte chega</h2>
+    <p class="corpo creme-t" style="left:112px;top:190px;width:1500px">Contado a partir da sua compra.</p>
+    <article class="peca trilha fase" data-step="1" data-fx="colar" style="left:110px;top:310px;width:530px;height:530px;--rot:-1.4deg">
+      <div class="papel branco cheio"></div><div class="fita fita-lima mini"></div>
+      <h3>Na primeira semana</h3><p>Entram os primeiros módulos.</p>
+      <div class="medidor" aria-hidden="true"><i class="c"></i><i></i><i></i></div>
+    </article>
+    <article class="peca trilha fase" data-step="3" data-fx="colar" style="left:695px;top:325px;width:530px;height:530px;--rot:1.1deg">
+      <div class="papel verde cheio"></div><div class="fita fita-coral mini"></div>
+      <h3 class="creme-t">Depois de 7 dias</h3><p class="creme-t">Chegam muitos bônus.</p>
+      <div class="medidor claro" aria-hidden="true"><i class="c"></i><i class="c"></i><i></i></div>
+    </article>
+    <article class="peca trilha fase" data-step="4" data-fx="colar" style="left:1280px;top:305px;width:530px;height:530px;--rot:-.8deg">
+      <div class="papel salmao cheio"></div><div class="fita fita-grade mini"></div>
+      <h3>Em até 30 dias</h3><p>Tudo entregue.</p>
+      <div class="medidor" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i></div>
+    </article>
+    <div class="peca regua-garantia" data-step="2" data-fx="crescer"><span>Garantia de 7 dias, contados da compra</span></div>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="Recapitulando">
+    <div class="papel creme" style="left:120px;top:70px;width:1680px;height:940px;--rot:-.4deg"></div>
+    <div class="fita fita-grade" style="left:86px;top:56px;--rot:-34deg"></div>
+    <h2 class="titulo verde" style="left:220px;top:122px;width:1500px;font-size:92px">Tudo o que vai com você</h2>
+    <ul class="recap" style="left:230px;top:274px;width:720px">
+      <li class="peca" data-step="1" data-fx="check">25 módulos em videoaula</li>
+      <li class="peca" data-step="2" data-fx="check">Apostila de cada aula</li>
+      <li class="peca" data-step="3" data-fx="check">Resumo de cada módulo</li>
+      <li class="peca" data-step="4" data-fx="check">Simulado</li>
+      <li class="peca" data-step="5" data-fx="check">Módulo para o edital do Maranhão</li>
+      <li class="peca" data-step="6" data-fx="check">Suporte</li>
+    </ul>
+    <ul class="recap bonus-lista" style="left:1000px;top:266px;width:700px">
+      <li class="peca" data-step="7" data-fx="check">Gravações das aulas de segunda</li>
+      <li class="peca" data-step="8" data-fx="check">Encontros ao vivo periódicos</li>
+      <li class="peca" data-step="9" data-fx="check">Núbia</li>
+      <li class="peca" data-step="10" data-fx="check">SUS Descomplicado e Português</li>
+      <li class="peca" data-step="11" data-fx="check">Simulados</li>
+      <li class="peca" data-step="12" data-fx="check">2.970 questões FGV e 991 Cesgranrio</li>
+      <li class="peca" data-step="13" data-fx="check">Radar de concursos em todo o território nacional</li>
+    </ul>
+    <div class="peca carimbo carimbo-recap" id="carimbo-recap" data-step="14" data-fx="carimbo" style="left:240px;top:820px;--rot:-4deg"></div>
+  </section>
+
+  <section class="slide mesa-verde" data-nome="Valores e preço">
+    <h2 class="titulo creme-t" style="left:110px;top:42px;width:1700px;font-size:84px">Quanto vale cada item</h2>
+    <ol id="valores" class="valores"></ol>
+    <div id="primeiros" class="primeiros"></div>
+    <div id="item-final" class="peca item-final" data-fx="colar" style="--rot:-.4deg"></div>
+    <div id="soma" class="peca soma" data-fx="colar" style="--rot:.4deg"><span>Soma de todos os produtos</span><strong><small>R$</small><b data-casas="2">0</b></strong></div>
+
+    <div class="peca veu" data-preco="0" data-fx="fundo" style="left:0;top:0;width:1920px;height:1080px"></div>
+    <div class="peca cartao-preco" data-preco="0" data-fx="colar" style="left:260px;top:70px;width:1400px;height:940px;--rot:.4deg">
+      <div class="papel creme cheio"></div>
+      <div class="fita fita-coral" style="left:-40px;top:-6px;--rot:-34deg"></div>
+      <div class="fita fita-lima" style="right:-40px;top:-6px;--rot:32deg"></div>
+      <p class="corpo centro verde" style="left:100px;top:104px;width:1200px">Nutri360, com os bônus</p>
+      <p class="soma-lembrete centro" style="left:100px;top:180px;width:1200px">Soma de todos os produtos: <b id="soma-lembrete"></b></p>
+      <div class="peca preco" data-preco="0" data-fx="preco" style="left:0;top:282px;width:1400px"><small>R$</small><b data-conta="997">997</b></div>
+      <p class="peca parcela" data-preco="1" data-fx="subir" style="left:100px;top:724px;width:1200px">em até <mark class="marca on-card">12x no cartão</mark></p>
+      <div class="peca selo" data-preco="2" data-fx="carimbo" style="left:1120px;top:650px;--rot:-9deg"><b>7 dias</b><span>de garantia</span></div>
+    </div>
+  </section>
+
+
+
+  <section class="slide mesa-verde" data-nome="Despedida">
+    <p class="despedida">Te vejo do lado de dentro, Nutri</p>
+  </section>
+
+</div>
+</main>
+
+<div id="hud">
+  <button type="button" data-acao="voltar" aria-label="Voltar um passo">‹</button>
+  <span id="posicao">1 / 11</span>
+  <button type="button" data-acao="avancar" aria-label="Avançar um passo">›</button>
+  <button type="button" data-acao="mapa">Telas (G)</button>
+  <button type="button" data-acao="cheia">Tela cheia (F)</button>
+</div>
+<div id="progresso"><i></i></div>
+<nav id="mapa" hidden aria-label="Ir para uma tela"><ol></ol></nav>
+
+<script src="conteudo.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
