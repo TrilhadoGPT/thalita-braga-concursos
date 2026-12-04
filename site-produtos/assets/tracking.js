@@ -8,6 +8,7 @@
     nutriexpress: { id: "nutriexpress", nome: "NutriExpress", chave: "NUTRIEXPRESS", valor: 97.9 },
     "sus-descomplicado": { id: "sus-descomplicado", nome: "SUS Descomplicado", chave: "SUS", valor: 37.9 },
     portugues: { id: "portugues-concursos", nome: "Português para concursos", chave: "PORTUGUES", valor: 29.9 },
+    nutri360: { id: "nutri360", nome: "Nutri360", chave: "NUTRI360", valor: 997 },
     "virada-da-nutri": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "virada-da-nutri-2": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "virada-da-nutri-3": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
@@ -16,6 +17,7 @@
     "gravacao-virada-da-nutri": { id: "gravacao-virada-nutri", nome: "Gravação da Virada da Nutri", chave: "GRAVACAO", valor: 97 },
   };
   const POR_CHECKOUT = {
+    nutri360: "nutri360",
     sus: "sus-descomplicado",
     nutriexpress: "nutriexpress",
     transpetro: "transpetro",

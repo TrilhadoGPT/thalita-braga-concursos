@@ -38,6 +38,7 @@ const PRODUCTS = Object.freeze({
   nutriexpress: { name: "NutriExpress", page: "/nutriexpress" },
   "sus-descomplicado": { name: "SUS Descomplicado", page: "/sus-descomplicado" },
   "portugues-concursos": { name: "Português para concursos", page: "/portugues" },
+  nutri360: { name: "Nutri360", page: "/nutri360" },
   "virada-nutri": { name: "Virada da Nutri", page: "/virada-da-nutri" },
   "gravacao-virada-nutri": { name: "Gravação da Virada da Nutri", page: "/gravacao-virada-da-nutri" },
 });
