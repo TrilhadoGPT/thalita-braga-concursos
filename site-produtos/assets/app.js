@@ -2,7 +2,7 @@
    Preencha o CONFIG abaixo; o resto da página se ajusta sozinho. */
 const CONFIG = {
   // Aulas ao vivo
-  GRUPO_URL: "https://chat.whatsapp.com/IQTNNPmhDBM5peLOrhhs4X",            // link do grupo (ex.: https://chat.whatsapp.com/XXXX). Vazio = modo rascunho
+  GRUPO_URL: "https://chat.whatsapp.com/BPNsJGDRXBYCnfEf9Ke869",            // link do grupo (ex.: https://chat.whatsapp.com/XXXX). Vazio = modo rascunho
   WEBHOOK_URL: "https://gancho.trilhadogpt.com/webhook/4b39b515-3f92-4474-b366-01a55e99849f", // recebe {email, origem, em}; sem nome ou telefone
   LIVE_DIA: 1,              // dia da semana das lives (0=dom ... 1=segunda ... 6=sáb)
   LIVE_HORA: 19,            // horário de início, horário de São Paulo (GMT-3)
