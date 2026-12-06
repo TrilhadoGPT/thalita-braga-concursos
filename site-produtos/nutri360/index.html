@@ -67,10 +67,6 @@ h2 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); text-align: center; }
 .papel > canvas { position: absolute; left: -30px; top: -30px; z-index: -1; pointer-events: none; filter: drop-shadow(0 14px 16px rgba(8, 20, 14, .26)); }
 .c-creme { --cor: #f3e9d0; } .c-branco { --cor: #fffaf0; } .c-salmao { --cor: #f6a08a; } .c-lima { --cor: #cdee55; } .c-verde { --cor: #103b30; }
 .papel.c-verde { color: var(--creme); }
-.fita { position: absolute; width: 150px; height: 46px; top: -22px; left: calc(50% - 75px); transform: rotate(-3deg); z-index: 3; opacity: .93; clip-path: polygon(2% 8%, 12% 0, 90% 4%, 100% 0, 97% 34%, 100% 62%, 96% 100%, 70% 94%, 8% 100%, 0 70%, 3% 40%); }
-.fita-lima { background: repeating-linear-gradient(115deg, rgba(255,255,255,.45) 0 5px, transparent 5px 17px), #bfdc5a; }
-.fita-coral { background: radial-gradient(circle, rgba(255,255,255,.75) 3px, transparent 4px) 0 0 / 22px 20px, #ee8d7c; }
-.fita-grade { background: repeating-linear-gradient(0deg, rgba(16,59,48,.28) 0 2px, transparent 2px 16px), repeating-linear-gradient(90deg, rgba(16,59,48,.28) 0 2px, transparent 2px 16px), #d8d3a6; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; padding: 14px 34px; border: 0; border-radius: 60px; background: var(--lima); color: var(--tinta); font: 800 clamp(1.3rem, 4.6vw, 1.6rem)/1.1 var(--cond); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; text-align: center; box-shadow: 0 8px 0 #7f9a22, 0 18px 30px rgba(0,0,0,.3); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #7f9a22, 0 22px 36px rgba(0,0,0,.32); }
@@ -252,13 +248,11 @@ h2 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); text-align: center; }
 
 /* 9 e 12 · preço */
 .oferta { text-align: center; }
-.cartao { max-width: 720px; margin: 40px auto 0; padding: 52px 24px 40px; }
-.cartao .fita { width: 130px; top: -10px; }
-.cartao .fita-coral { left: -24px; transform: rotate(-34deg); }
-.cartao .fita-lima { left: auto; right: -24px; transform: rotate(32deg); }
+.cartao { max-width: 720px; margin: 40px auto 0; padding: 40px 24px 40px; }
 .cartao .produto { font: 400 1.45rem var(--serif); color: var(--verde); }
 .cartao .de { margin-top: 12px; font-weight: 600; color: #3c5148; }
-.cartao .de s { display: inline-block; margin-left: 6px; font: 800 1.7rem var(--cond); color: var(--verde); text-decoration-color: var(--risco); text-decoration-thickness: 4px; white-space: nowrap; }
+.cartao .de s { position: relative; display: block; width: fit-content; margin: 2px auto 0; padding: 0 6px; font: 800 3.4rem/1.1 var(--cond); color: var(--verde); text-decoration: none; white-space: nowrap; }
+.cartao .de s::after { content: ""; position: absolute; left: -3%; right: -3%; top: 52%; height: 2.8px; border-radius: 2px; background: var(--risco); transform: rotate(-4deg); }
 .preco { display: flex; justify-content: center; align-items: flex-start; gap: 12px; margin-top: 10px; font-family: var(--cond); font-weight: 800; color: var(--verde); line-height: .9; }
 .preco small { font-size: clamp(2.2rem, 8vw, 3.4rem); margin-top: .35em; }
 .preco b { font-size: clamp(8rem, 34vw, 13.5rem); font-variant-numeric: tabular-nums; }
@@ -366,7 +360,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="chamada">Todos os ângulos da sua preparação para os concursos de Nutrição.</p>
         <p class="oque">25 módulos em vídeo-aula, apostila de cada aula, simulados, questões por banca, aulas ao vivo e a NubIA para organizar sua semana de estudos.</p>
         <a class="btn" href="#oferta">Quero entrar no Nutri360 <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <p class="nota">189 aulas · liberação em até 30 dias · garantia de 7 dias</p>
+        <p class="nota">189 aulas · garantia de 7 dias</p>
       </div>
       <div class="angulos">
         <div class="angulos-area">
@@ -395,8 +389,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="d2">Quem já estuda com a Mentor Nutri</h2>
     <p class="sub">Relatos de alunas da nossa mentoria.</p>
     <div class="depos">
-      <figure class="depo papel c-branco surge"><span class="fita fita-lima"></span><blockquote>“Estou conseguindo ter mais disciplina nos estudos, o material é bem claro e objetivo. Está me ajudando bastante a manter o foco e seguir firme na preparação.”</blockquote><figcaption>Aluna da mentoria</figcaption></figure>
-      <figure class="depo papel c-creme surge"><span class="fita fita-coral"></span><blockquote>“Não é fácil conciliar tantas atribuições e a orientação de vocês tem sido fundamental no amadurecimento desse processo!”</blockquote><figcaption>Mentoria Mentor Nutri</figcaption></figure>
+      <figure class="depo papel c-branco surge"><blockquote>“Estou conseguindo ter mais disciplina nos estudos, o material é bem claro e objetivo. Está me ajudando bastante a manter o foco e seguir firme na preparação.”</blockquote><figcaption>Aluna da mentoria</figcaption></figure>
+      <figure class="depo papel c-creme surge"><blockquote>“Não é fácil conciliar tantas atribuições e a orientação de vocês tem sido fundamental no amadurecimento desse processo!”</blockquote><figcaption>Mentoria Mentor Nutri</figcaption></figure>
     </div>
   </div>
 </section>
@@ -435,9 +429,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="d5">Como você estuda</h2>
     <ol class="passos">
-      <li class="passo papel c-creme surge"><span class="fita fita-coral"></span><i>1</i><h3>Assista à aula</h3><p>No seu horário, com a apostila daquela aula aberta.</p></li>
-      <li class="passo papel c-lima surge"><span class="fita fita-grade"></span><i>2</i><h3>Organize a semana</h3><p>Conte à NubIA quando você consegue estudar e monte sua rotina e seu cronograma.</p></li>
-      <li class="passo papel c-salmao surge"><span class="fita fita-lima"></span><i>3</i><h3>Revise e teste</h3><p>Feche com o resumo do módulo, o simulado e as questões por banca.</p></li>
+      <li class="passo papel c-creme surge"><i>1</i><h3>Assista à aula</h3><p>No seu horário, com a apostila daquela aula aberta.</p></li>
+      <li class="passo papel c-lima surge"><i>2</i><h3>Organize a semana</h3><p>Conte à NubIA quando você consegue estudar e monte sua rotina e seu cronograma.</p></li>
+      <li class="passo papel c-salmao surge"><i>3</i><h3>Revise e teste</h3><p>Feche com o resumo do módulo, o simulado e as questões por banca.</p></li>
     </ol>
   </div>
 </section>
@@ -475,7 +469,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2 class="bloco-titulo">E ainda os bônus</h2>
     <div class="bonus-grade">
-      <article class="bonus nubia papel c-verde surge"><span class="fita fita-coral"></span>
+      <article class="bonus nubia papel c-verde surge">
         <h3>NubIA</h3>
         <p>A nossa IA para estruturar sua rotina e seu cronograma de estudos.</p>
         <div class="conversa">
@@ -485,12 +479,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <small class="ilustra">conversa ilustrativa</small>
       </article>
-      <article class="bonus papel c-branco surge"><span class="fita fita-lima"></span><h3>As aulas de segunda para rever</h3><p>Gravações das aulas ao vivo de segunda-feira.</p></article>
-      <article class="bonus papel c-salmao surge"><span class="fita fita-grade"></span><h3>Encontros ao vivo periódicos</h3><p>Só do preparatório, com gravação.</p></article>
-      <article class="bonus papel c-creme surge"><span class="fita fita-coral"></span>
+      <article class="bonus papel c-branco surge"><h3>As aulas de segunda para rever</h3><p>Gravações das aulas ao vivo de segunda-feira.</p></article>
+      <article class="bonus papel c-salmao surge"><h3>Encontros ao vivo periódicos</h3><p>Só do preparatório, com gravação.</p></article>
+      <article class="bonus papel c-creme surge">
         <div class="livros" aria-hidden="true"><div class="livro"><small>Apostila</small>SUS Descom&shy;plicado</div><div class="livro"><small>Apostila de</small>Português</div></div>
         <h3>SUS Descomplicado e Português</h3><p>Duas apostilas para estudar SUS e Português junto com a Nutrição.</p></article>
-      <article class="bonus papel c-lima surge"><span class="fita fita-grade"></span><h3>Simulados e questões por banca</h3>
+      <article class="bonus papel c-lima surge"><h3>Simulados e questões por banca</h3>
         <div class="numeros"><div><b>2.970</b><span>questões da FGV</span></div><div><b>991</b><span>questões da Cesgranrio</span></div></div>
         <p>Questões separadas por disciplina, com gabarito, e simulados para treinar.</p></article>
       <article class="radar-bloco papel c-verde surge">
@@ -510,9 +504,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="d6c">Quando cada parte chega</h2>
     <p class="sub">Contado a partir da sua compra.</p>
     <div class="fases">
-      <article class="fase papel c-branco surge"><span class="fita fita-lima"></span><h3>Na primeira semana</h3><ul><li>Primeiros módulos</li><li>Aulas de segunda gravadas</li><li>NubIA</li><li>Radar de concursos</li></ul><div class="medidor" aria-hidden="true"><i class="c"></i><i></i><i></i></div></article>
-      <article class="fase papel c-verde surge"><span class="fita fita-coral"></span><h3>Depois de 7 dias</h3><ul><li>Apostila SUS Descomplicado</li><li>Apostila de Português</li><li>Simulados</li><li>Questões FGV e Cesgranrio</li></ul><div class="medidor" aria-hidden="true"><i class="c"></i><i class="c"></i><i></i></div></article>
-      <article class="fase papel c-salmao surge"><span class="fita fita-grade"></span><h3>Em até 30 dias</h3><p class="fecho">Tudo disponível.</p><div class="medidor" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i></div></article>
+      <article class="fase papel c-branco surge"><h3>Na primeira semana</h3><ul><li>Primeiros módulos</li><li>Aulas de segunda gravadas</li><li>NubIA</li><li>Radar de concursos</li></ul><div class="medidor" aria-hidden="true"><i class="c"></i><i></i><i></i></div></article>
+      <article class="fase papel c-verde surge"><h3>Depois de 7 dias</h3><ul><li>Apostila SUS Descomplicado</li><li>Apostila de Português</li><li>Simulados</li><li>Questões FGV e Cesgranrio</li></ul><div class="medidor" aria-hidden="true"><i class="c"></i><i class="c"></i><i></i></div></article>
+      <article class="fase papel c-salmao surge"><h3>Em até 30 dias</h3><p class="fecho">Tudo disponível.</p><div class="medidor" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i></div></article>
     </div>
     <p class="aviso-garantia">A garantia é de 7 dias, contados da compra. Parte do conteúdo é liberada depois desse prazo.</p>
   </div>
@@ -523,14 +517,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="d7">Para quem é o Nutri360</h2>
     <div class="serve">
-      <div class="sim papel c-branco surge"><span class="fita fita-lima"></span><h3>É para você que</h3><ul>
+      <div class="sim papel c-branco surge"><h3>É para você que</h3><ul>
         <li>vai prestar concurso para o cargo de Nutricionista;</li>
         <li>precisa encaixar o estudo numa semana cheia;</li>
         <li>quer aula, apostila, resumo e questões no mesmo lugar;</li>
         <li>quer uma ordem para seguir, do módulo 1 ao 25;</li>
         <li>quer treinar com questões separadas por banca e disciplina.</li>
       </ul></div>
-      <div class="nao papel c-salmao surge"><span class="fita fita-grade"></span><h3>Fica de fora quem</h3><ul>
+      <div class="nao papel c-salmao surge"><h3>Fica de fora quem</h3><ul>
         <li>procura aprovação garantida sem estudar;</li>
         <li>vai prestar concurso para outra profissão.</li>
       </ul></div>
@@ -566,7 +560,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="d9">Entre no Nutri360</h2>
     <div class="cartao papel c-branco">
-      <span class="fita fita-coral"></span><span class="fita fita-lima"></span>
+      
       <p class="produto">Nutri360, com os bônus</p>
       <p class="de">Soma de todos os produtos: <s>R$ 1.974,70</s></p>
       <p class="preco"><small>R$</small><b>997</b></p>
@@ -610,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="d12">Entre no Nutri360</h2>
     <div class="cartao papel c-branco">
-      <span class="fita fita-coral"></span><span class="fita fita-lima"></span>
+      
       <p class="produto">Nutri360, com os bônus</p>
       <p class="de">Soma de todos os produtos: <s>R$ 1.974,70</s></p>
       <p class="preco"><small>R$</small><b>997</b></p>
@@ -628,7 +622,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="faq">Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>Como recebo o acesso?</summary><div>Depois da confirmação do pagamento, o acesso à área de membros vai para o e-mail usado na compra.</div></details>
-      <details><summary>Quando o conteúdo é liberado?</summary><div>Em etapas, contadas da compra: primeiros módulos e parte dos bônus na primeira semana, os demais bônus depois de 7 dias e tudo disponível em até 30 dias.</div></details>
       <details><summary>Como funciona a garantia?</summary><div>São 7 dias contados da compra para você pedir o reembolso. Parte do conteúdo é liberada depois desse prazo.</div></details>
       <details><summary>Quais são as formas de pagamento?</summary><div>Pix ou cartão, em até 12x no cartão.</div></details>
       <details><summary>Serve para o meu concurso?</summary><div>São 25 módulos de Nutrição, da base à atuação pública. Compare a lista com o conteúdo programático do seu edital.</div></details>
