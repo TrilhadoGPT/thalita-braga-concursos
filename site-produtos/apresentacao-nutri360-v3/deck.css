@@ -325,6 +325,31 @@ body.revisao .premios .so-revisao { display: block; }
 .despedida span { color: var(--lima); }
 .slide.atual .despedida { animation: subir .8s var(--ease) both .4s; }
 
+/* transpetro: início */
+.tp-olho { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 38px; letter-spacing: .04em; color: var(--lima); }
+.tp-placar > :not(.papel), .tp-quadro > :not(.papel) { position: relative; }
+.tp-numero { display: flex; justify-content: center; align-items: baseline; padding-top: 34px; font-family: var(--cond); font-weight: 800; line-height: .9; color: var(--verde); font-variant-numeric: tabular-nums; }
+.tp-numero b { font-size: 260px; }
+.tp-numero span { font-size: 150px; color: #55705f; }
+.tp-placar h3 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.12; text-align: center; padding: 14px 56px 0; text-wrap: balance; color: var(--tinta); }
+.tp-barra { display: flex; height: 40px; margin: 28px 52px 12px; border-radius: 40px; overflow: hidden; background: rgba(16,59,48,.12); }
+.tp-barra i { display: block; height: 100%; transform-origin: 0 50%; }
+.tp-barra i.dir { flex: 0 0 38%; background: var(--verde); }
+.tp-barra i.par { flex: 0 0 62%; background: var(--salmao); }
+.tp-barra i.on { animation: medir .7s var(--ease) both; }
+.tp-linha { display: flex; align-items: center; gap: 22px; padding: 14px 56px 0; }
+.tp-linha i { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--verde); }
+.tp-parcial i { background: var(--salmao); }
+.tp-linha b { flex: none; width: 92px; font-family: var(--cond); font-weight: 800; font-size: 80px; line-height: 1; color: var(--verde); font-variant-numeric: tabular-nums; }
+.tp-linha span { font-size: 30px; font-weight: 600; line-height: 1.25; }
+.tp-quadro h3 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; text-align: center; padding-top: 52px; color: var(--verde); }
+.tp-mapa { display: grid; grid-template-columns: repeat(10, 76px); grid-auto-rows: 76px; gap: 14px 12px; justify-content: center; padding-top: 52px; }
+.tp-mapa li { display: grid; place-items: center; border-radius: 12px; background: rgba(16,59,48,.1); color: #3c5148; font-family: var(--cond); font-weight: 800; font-size: 40px; font-variant-numeric: tabular-nums; transition: background-color .35s ease, color .35s ease, transform .35s var(--ease); transition-delay: calc(var(--i) * 28ms); }
+.slide:has(.tp-direta.on) .tp-mapa .dir { background: var(--verde); color: var(--creme); transform: scale(1.04); }
+.slide:has(.tp-parcial.on) .tp-mapa .par { background: var(--salmao); color: var(--tinta); }
+.tp-fonte { font-size: 28px; line-height: 1.4; font-weight: 500; color: var(--creme); text-wrap: balance; text-align: center; }
+/* transpetro: fim */
+
 /* revisão: propostas a confirmar */
 body.revisao .p { font-weight: 800; text-decoration: underline; text-decoration-color: #d5281b; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
 .so-revisao, .nota-revisao { display: none; }
