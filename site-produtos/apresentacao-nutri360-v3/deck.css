@@ -347,7 +347,6 @@ body.revisao .premios .so-revisao { display: block; }
 .tp-mapa li { display: grid; place-items: center; border-radius: 12px; background: rgba(16,59,48,.1); color: #3c5148; font-family: var(--cond); font-weight: 800; font-size: 40px; font-variant-numeric: tabular-nums; transition: background-color .35s ease, color .35s ease, transform .35s var(--ease); transition-delay: calc(var(--i) * 28ms); }
 .slide:has(.tp-direta.on) .tp-mapa .dir { background: var(--verde); color: var(--creme); transform: scale(1.04); }
 .slide:has(.tp-parcial.on) .tp-mapa .par { background: var(--salmao); color: var(--tinta); }
-.tp-fonte { font-size: 28px; line-height: 1.4; font-weight: 500; color: var(--creme); text-wrap: balance; text-align: center; }
 /* transpetro: fim */
 
 /* revisão: propostas a confirmar */
