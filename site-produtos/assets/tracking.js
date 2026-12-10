@@ -15,6 +15,7 @@
     "virada-da-nutri-4": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "virada-da-nutri-5": { id: "virada-nutri", nome: "Virada da Nutri", chave: "VIRADA", valor: 37 },
     "gravacao-virada-da-nutri": { id: "gravacao-virada-nutri", nome: "Gravação da Virada da Nutri", chave: "GRAVACAO", valor: 97 },
+    "fase-ma": { id: "fase-ma-nutricao", nome: "FASE-MA Ponto a Ponto", chave: "FASEMA", valor: 97 },
   };
   const POR_CHECKOUT = {
     nutri360: "nutri360",
@@ -25,6 +26,7 @@
     portugues: "portugues",
     virada: "virada-da-nutri",
     gravacao: "gravacao-virada-da-nutri",
+    "fase-ma": "fase-ma",
   };
 
   const pagina = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "");
@@ -81,7 +83,11 @@
 
   const produtoDaPagina = PRODUTOS[pagina];
   if (produtoDaPagina) {
-    dl.push(Object.assign({ event: "view_content", event_id: eventId() }, dadosProduto(produtoDaPagina)));
+    const registraVisita = () =>
+      dl.push(Object.assign({ event: "view_content", event_id: eventId() }, dadosProduto(produtoDaPagina)));
+    // Página com preço carregado da API: espera o valor chegar antes de registrar.
+    if (window.mnPreco) window.mnPreco.then(registraVisita, registraVisita);
+    else registraVisita();
   }
 
   // Repasse à Kiwify: a venda passa a trazer sck (= event_id do clique) e as UTMs da visita, para o n8n

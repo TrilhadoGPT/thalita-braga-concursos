@@ -41,6 +41,7 @@ const PRODUCTS = Object.freeze({
   nutri360: { name: "Nutri360", page: "/nutri360" },
   "virada-nutri": { name: "Virada da Nutri", page: "/virada-da-nutri" },
   "gravacao-virada-nutri": { name: "Gravação da Virada da Nutri", page: "/gravacao-virada-da-nutri" },
+  "fase-ma-nutricao": { name: "FASE-MA Ponto a Ponto", page: "/fase-ma" },
 });
 
 function createCheckoutEventHandler(dependencies = {}) {

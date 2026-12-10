@@ -27,5 +27,11 @@
       "destination": "/black",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/fase-ma/preco",
+      "destination": "/api/fase-ma-preco"
+    }
   ]
 }

@@ -1,25 +1,18 @@
-// Preencha entre as aspas. Se mudar um preço, mude também no index.html, que vale para quem está sem JavaScript.
+// O preço vem de /fase-ma/preco, que lê o que a Kiwify está cobrando. Nenhum valor fica fixo aqui.
 const CONFIG = {
-  // Preço anterior, que aparece riscado. Vazio, somem o "de", o "por" e a linha "Valor promocional de lançamento".
-  precoDe: 'R$ 157,90',
-  // Preço à vista.
-  preco: 'R$ 97,00',
-  // Parcelamento, sem o "ou", que já está na página. Exemplo: '00x de R$ 00,00'. Vazio, a linha não aparece.
-  parcelamento: '',
-  // Link de compra completo. Exemplo: 'https://pay.kiwify.com.br/codigo'
   checkout: 'https://pay.kiwify.com.br/aebEXzc',
-  // Só o número do Pixel da Meta. Vazio, nenhum rastreamento é carregado.
-  pixelMeta: '',
+  // Preenchido com o preço do momento; o tracking.js usa este valor nos eventos do GTM.
+  PRECO_FASEMA: '',
 };
-// Ao alterar este arquivo ou o style.css depois de publicar, troque ?v=1 por ?v=2 no index.html.
+// Ao alterar este arquivo ou o style.css depois de publicar, troque o ?v= no index.html.
 // Sem isso, quem já visitou continua vendo a versão antiga por até 4 horas.
 
 const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const TETO = 157;
+const reais = (valor) => `R$\u00a0${valor.toFixed(2).replace('.', ',')}`;
 
 function linkDeCompra() {
-  const endereco = CONFIG.checkout.trim();
-  if (!endereco) return '';
-  const link = new URL(/^https?:\/\//i.test(endereco) ? endereco : `https://${endereco}`);
+  const link = new URL(CONFIG.checkout);
   const visita = new URLSearchParams(location.search);
   for (const nome of UTMS) {
     if (visita.get(nome)) link.searchParams.set(nome, visita.get(nome));
@@ -47,32 +40,76 @@ function mostrarContador() {
   contador.hidden = false;
 }
 
-function carregarPixel() {
-  const fila = function (...args) {
-    if (fila.callMethod) fila.callMethod(...args);
-    else fila.queue.push(args);
-  };
-  Object.assign(fila, { push: fila, loaded: true, version: '2.0', queue: [] });
-  window.fbq = window._fbq = fila;
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.append(script);
-  window.fbq('init', CONFIG.pixelMeta.trim());
-  window.fbq('track', 'PageView');
+const todos = (seletor) => document.querySelectorAll(seletor);
+const mostrar = (seletor, visivel) => todos(seletor).forEach((el) => { el.hidden = !visivel; });
+
+function textoDaMeta(dados) {
+  if (dados.proximo_preco === null) return `O valor chegou ao limite de ${reais(TETO)}.`;
+  if (dados.reajuste_pendente) {
+    return `Meta atingida: o valor sobe para ${reais(dados.proximo_preco)} a qualquer momento.`;
+  }
+  const quantas = dados.faltam === 1 ? 'Falta 1 venda' : `Faltam ${dados.faltam} vendas`;
+  return `${quantas} para o valor subir para ${reais(dados.proximo_preco)}.`;
 }
 
-function ligarCompra(secao, link) {
-  const botao = secao.querySelector('[data-comprar]');
-  if (link) botao.href = link;
-  botao.addEventListener('click', (evento) => {
-    if (link) {
-      window.fbq?.('track', 'InitiateCheckout');
-      return;
-    }
-    evento.preventDefault();
-    secao.querySelector('.aviso').textContent = 'O link de compra ainda não foi definido.';
+function mostrarPreco(dados) {
+  const preco = dados ? dados.preco_atual : null;
+  CONFIG.PRECO_FASEMA = preco ? preco.toFixed(2).replace('.', ',') : '';
+  mostrar('.com-preco', Boolean(preco));
+  mostrar('.sem-preco', !preco);
+  mostrar('.com-contagem', Boolean(dados && dados.contagem_ativa));
+  todos('[data-preco]').forEach((el) => { el.textContent = preco ? reais(preco) : ''; });
+  todos('[data-cta]').forEach((el) => {
+    el.textContent = preco ? `Quero meu material por ${reais(preco)}` : 'Quero meu material';
   });
+  todos('[data-degrau]').forEach((el) => {
+    const atual = Boolean(preco) && Math.abs(97 + 10 * Number(el.dataset.degrau) - preco) < 0.01;
+    el.classList.toggle('atual', atual);
+    if (atual) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
+  });
+  if (!dados || !dados.contagem_ativa) return;
+
+  todos('[data-faltam]').forEach((el) => {
+    el.textContent = textoDaMeta(dados);
+    el.hidden = false;
+  });
+  const faltam = dados.faltam ?? 0;
+  const cheias = dados.proximo_preco === null ? 25 : Math.max(25 - faltam, 0);
+  todos('.barra').forEach((barra) => {
+    barra.setAttribute('aria-valuenow', String(cheias));
+    barra.querySelectorAll('i').forEach((casa, i) => casa.classList.toggle('cheia', i < cheias));
+  });
+}
+
+function avisarMudancaDeFaixa(dados) {
+  if (!dados || !dados.contagem_ativa) return;
+  try {
+    const anterior = localStorage.getItem('mn_fasema_faixa');
+    localStorage.setItem('mn_fasema_faixa', String(dados.faixa));
+    if (anterior === null || anterior === String(dados.faixa)) return;
+  } catch (_) {
+    return; // sem armazenamento não há como comparar
+  }
+  (window.dataLayer = window.dataLayer || []).push({
+    event: 'price_tier_change',
+    faixa: dados.faixa,
+    preco_atual: dados.preco_atual,
+    total_vendas: dados.total_vendas,
+  });
+}
+
+async function atualizarPreco() {
+  let dados = null;
+  try {
+    const resposta = await fetch('/fase-ma/preco', { signal: AbortSignal.timeout(4000) });
+    if (resposta.ok) dados = await resposta.json();
+  } catch (_) {
+    // sem resposta: a página mostra só a regra e o checkout informa o valor
+  }
+  if (dados && !(dados.preco_atual > 0 && dados.preco_atual <= TETO)) dados = null;
+  mostrarPreco(dados);
+  avisarMudancaDeFaixa(dados);
 }
 
 function animarEntradas() {
@@ -91,15 +128,7 @@ function animarEntradas() {
     }
     primeiraLeitura = false;
   });
-  document.querySelectorAll('[data-entra]').forEach((el) => observador.observe(el));
-}
-
-for (const campo of document.querySelectorAll('[data-config]')) {
-  const valor = CONFIG[campo.dataset.config].trim();
-  if (valor) campo.textContent = valor;
-}
-for (const trecho of document.querySelectorAll('[data-se]')) {
-  trecho.hidden = !CONFIG[trecho.dataset.se].trim();
+  todos('[data-entra]').forEach((el) => observador.observe(el));
 }
 
 const oferta = document.getElementById('oferta');
@@ -107,9 +136,11 @@ const ofertaFinal = oferta.cloneNode(true);
 ofertaFinal.id = 'oferta-final';
 document.getElementById('faq').before(ofertaFinal);
 
-mostrarContador();
-if (CONFIG.pixelMeta.trim()) carregarPixel();
 const link = linkDeCompra();
-ligarCompra(oferta, link);
-ligarCompra(ofertaFinal, link);
+todos('[data-comprar]').forEach((botao) => { botao.href = link; });
+
+mostrarContador();
 animarEntradas();
+// O tracking.js espera esta promessa para registrar a visita já com o preço certo.
+window.mnPreco = atualizarPreco();
+setInterval(() => { if (!document.hidden) atualizarPreco(); }, 60000);
