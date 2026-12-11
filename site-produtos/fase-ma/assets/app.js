@@ -151,11 +151,6 @@ function animarEntradas() {
   todos('[data-entra]').forEach((el) => observador.observe(el));
 }
 
-const oferta = document.getElementById('oferta');
-const ofertaFinal = oferta.cloneNode(true);
-ofertaFinal.id = 'oferta-final';
-document.getElementById('faq').before(ofertaFinal);
-
 const linkInicial = linkDeCompra(97);
 todos('[data-comprar]').forEach((botao) => { botao.href = linkInicial; });
 

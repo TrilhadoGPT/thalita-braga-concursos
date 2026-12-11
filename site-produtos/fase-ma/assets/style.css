@@ -288,6 +288,7 @@ h1 em { color: #875F28; }
 
   .valor { max-width: 400px; }
   .valor svg { width: 46px; height: 105px; margin-top: -36px; }
+  .parcelas { padding-inline: 50px; }
   .oferta .btn { width: min(100%, 420px); padding-inline: 18px; }
 
   .opcoes { flex-direction: column; align-items: center; margin-top: 26px; font-size: 1.3125rem; }
