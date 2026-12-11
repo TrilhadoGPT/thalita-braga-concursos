@@ -74,10 +74,15 @@ h1 em { color: #875F28; }
 .hero-btn { margin-top: 28px; }
 
 .provas { border-block: 1px solid #DCC49C; background: #E9D7BB; }
-.provas-grade { display: grid; grid-template-columns: 5fr 6fr; margin-top: 60px; }
-.prova:first-child { padding-right: 56px; }
-.prova + .prova { margin-top: 56px; padding-left: 56px; border-left: 1px solid #C9A871; }
-.prova blockquote { color: var(--titulo); font: italic 500 1.75rem/1.36 var(--cormorant); text-wrap: pretty; }
+.provas-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 56px; margin-top: 60px; }
+.prova { padding-top: 28px; border-top: 1px solid #C9A871; }
+.prova blockquote { color: var(--titulo); font: italic 500 1.625rem/1.36 var(--cormorant); text-wrap: pretty; }
+.hero-fala { margin-top: 22px; padding-left: 16px; border-left: 2px solid var(--ouro-claro); }
+.hero-fala blockquote { color: var(--titulo); font: italic 500 1.25rem/1.35 var(--cormorant); }
+.hero-fala figcaption { margin-top: 4px; font-size: .8125rem; font-weight: 600; }
+.bonus { border-block: 1px solid #DCC49C; background: #E9D7BB; }
+.bonus .chamada { max-width: 720px; margin-inline: auto; }
+.bonus-ficha { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-inline: auto; }
 .prova figcaption { margin-top: 18px; font-size: .9375rem; font-weight: 600; }
 .nota { max-width: 620px; margin: 56px auto 0; }
 
@@ -237,9 +242,10 @@ h1 em { color: #875F28; }
   .hero-arte { order: 1; align-self: center; max-width: 440px; margin-top: 4px; }
   .apoios { order: 2; margin-top: 8px; }
 
-  .provas-grade { grid-template-columns: 1fr; margin-top: 40px; }
-  .prova:first-child { padding: 0 24px 36px 0; }
-  .prova + .prova { margin-top: 0; padding: 36px 0 0 24px; border-top: 1px solid #C9A871; border-left: 0; }
+  .provas-grade { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
+  .prova { padding-top: 24px; }
+  .hero-fala { order: 3; margin-top: 16px; }
+  .bonus-ficha { grid-template-columns: 1fr; }
   .prova blockquote { font-size: 1.5rem; }
   .nota { margin-top: 40px; }
 
@@ -309,14 +315,10 @@ h1 em { color: #875F28; }
 }
 
 /* Preço por faixa: barra de 25 casas, uma por venda. */
-.escassez { align-self: stretch; margin-top: 22px; padding: 18px 20px; border: 1px solid var(--ouro-claro); border-radius: 18px; background: rgb(251 244 232 / .85); }
-.escassez-preco { color: var(--titulo-forte); font-weight: 500; }
-.escassez-preco strong { margin-right: 4px; font: 700 2.25rem/1.1 var(--cinzel); white-space: nowrap; }
 .barra { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 12px; }
 .barra i { height: 18px; border: 1px solid var(--ouro); border-radius: 3px; background: #F3E6CD; }
 .barra i.cheia { background: linear-gradient(#F4D596, #A4804F); }
 .faltam { margin-top: 10px; color: var(--titulo-forte); font-weight: 700; }
-.regra { margin-top: 8px; font-size: .9375rem; }
 .hero-btn + .aviso:not(:empty) { margin-top: 10px; }
 .escada { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .escada li { display: flex; flex-direction: column; min-width: 128px; padding: 12px 14px; border: 1px solid #CFB07E; border-radius: 14px; background: rgb(251 244 232 / .7); }
@@ -374,8 +376,6 @@ h1 em { color: #875F28; }
 .datas div:last-child { border-color: transparent; }
 
 @media (max-width: 900px) {
-  .escassez { margin-top: 16px; padding: 14px; }
-  .escassez-preco strong { font-size: 1.875rem; }
   .barra { gap: 2px; }
   .barra i { height: 14px; border-radius: 2px; }
   .faltam { font-size: .9375rem; }
@@ -391,3 +391,51 @@ h1 em { color: #875F28; }
   .ciclo li:not(:last-child)::after { content: none; }
   .conta .datas { row-gap: 0; }
 }
+
+/* Escalada de preço: sete etapas deitadas, uma a cada 25 vendas. */
+.escalada { position: relative; z-index: 1; padding: 12px 6px; border: 1px solid var(--ouro-claro); border-radius: 20px; background: rgb(251 244 232 / .93); box-shadow: 0 28px 50px -28px rgb(80 52 18 / .6); }
+.escalada-titulo { color: var(--titulo-forte); font: 700 .875rem/1.35 var(--cinzel); text-align: center; text-wrap: balance; }
+.degraus { display: grid; grid-template-columns: repeat(7, 1fr); align-items: start; margin-top: 12px; list-style: none; }
+.degraus li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 22px; }
+.degraus li::before { content: ""; position: absolute; top: 0; left: calc(50% - 7px); box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--ouro); border-radius: 50%; background: var(--cartao); }
+.degraus li::after { content: ""; position: absolute; top: 6px; left: calc(50% + 9px); width: calc(100% - 18px); height: 2px; background: rgb(164 128 79 / .5); }
+.degraus li:last-child::after { content: none; }
+.degraus strong { color: var(--titulo-forte); font: 700 .75rem/1.7 var(--cinzel); white-space: nowrap; }
+.degraus span { font-size: 0; }
+.degraus li.feito::before { background: var(--ouro); }
+.degraus li.feito strong { opacity: .55; text-decoration: line-through; }
+.degraus li.feito span { display: none; }
+.degraus li.atual::before { border-color: var(--titulo-forte); background: var(--titulo-forte); box-shadow: 0 0 0 4px rgb(199 154 87 / .45); }
+.degraus li.atual strong { padding: 0 4px; border-radius: 6px; background: linear-gradient(#F4D596, #D3A862); color: #2A2017; font-size: .8125rem; }
+.degraus li.atual span::after { content: "agora"; display: inline-block; padding: 1px 5px; border-radius: 999px; background: var(--titulo-forte); color: #FBEAC6; font-size: .5625rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.escalada .barra { margin-inline: 8px; }
+.escalada .barra i { height: 14px; }
+.escalada .faltam { padding-inline: 8px; font-size: .9375rem; text-align: center; }
+
+@media (min-width: 901px) {
+  /* A trilha fica acima da imagem; a imagem pode seguir para a segunda dobra. */
+  .hero-grade { grid-template-rows: auto 1fr; row-gap: 18px; align-items: start; }
+  .escalada { grid-area: 1 / 1; justify-self: center; width: min(520px, 100%); padding: 18px 12px 16px; }
+  /* O hero.webp tem uma margem transparente no topo; a margem negativa encosta a arte no quadro. */
+  .hero-arte { grid-area: 2 / 1; max-width: 420px; margin-top: calc(min(100%, 420px) * -.14); }
+  .hero-texto { grid-area: 1 / 2 / 3 / 3; }
+  .escalada-titulo { font-size: 1.0625rem; }
+  .degraus { margin-top: 16px; }
+  .degraus li { padding-top: 24px; }
+  .degraus strong { font-size: .9375rem; }
+  .degraus li.atual strong { font-size: 1.0625rem; }
+  .degraus li.atual span::after { padding: 2px 8px; font-size: .6875rem; }
+}
+
+@media (max-width: 900px) {
+  /* No celular a trilha fica entre o título e o botão; a imagem vem depois. */
+  .escalada { order: 1; align-self: stretch; margin-top: 16px; }
+  .hero-btn, .hero-btn + .aviso { order: 2; }
+  .hero-btn { margin-top: 14px; }
+  .hero-arte { order: 3; }
+  .apoios { order: 4; }
+}
+.etapas.inclui { grid-template-columns: 1fr; max-width: 720px; margin-inline: auto; }
+.etapas.inclui ul { columns: 2; column-gap: 28px; }
+.etapas.inclui li { break-inside: avoid; }
+@media (max-width: 900px) { .etapas.inclui ul { columns: 1; } }

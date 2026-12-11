@@ -1,6 +1,17 @@
 // O preço vem de /fase-ma/preco, que lê o que a Kiwify está cobrando. Nenhum valor fica fixo aqui.
+// Um checkout por faixa de preço, na ordem das ofertas da Kiwify (01 a 07).
+const CHECKOUTS = {
+  97: 'https://pay.kiwify.com.br/aebEXzc',  // 01: primeiras 25 vendas
+  107: 'https://pay.kiwify.com.br/OttddJI', // 02
+  117: 'https://pay.kiwify.com.br/pb9Mitr', // 03
+  127: 'https://pay.kiwify.com.br/62xPvxx', // 04
+  137: 'https://pay.kiwify.com.br/6ygsSDN', // 05
+  147: 'https://pay.kiwify.com.br/KkBApn0', // 06
+  157: 'https://pay.kiwify.com.br/MCBT4E7', // 07: teto
+};
+
 const CONFIG = {
-  checkout: 'https://pay.kiwify.com.br/aebEXzc',
+  checkout: CHECKOUTS[97],
   // Preenchido com o preço do momento; o tracking.js usa este valor nos eventos do GTM.
   PRECO_FASEMA: '',
 };
@@ -9,10 +20,12 @@ const CONFIG = {
 
 const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const TETO = 157;
+// A barra e o "faltam X vendas" só aparecem na reta final de cada etapa.
+const CONTAR_QUANDO_FALTAREM = 10;
 const reais = (valor) => `R$\u00a0${valor.toFixed(2).replace('.', ',')}`;
 
-function linkDeCompra() {
-  const link = new URL(CONFIG.checkout);
+function linkDeCompra(preco) {
+  const link = new URL(CHECKOUTS[Math.round(preco)] || CONFIG.checkout);
   const visita = new URLSearchParams(location.search);
   for (const nome of UTMS) {
     if (visita.get(nome)) link.searchParams.set(nome, visita.get(nome));
@@ -53,11 +66,20 @@ function textoDaMeta(dados) {
 }
 
 function mostrarPreco(dados) {
-  const preco = dados ? dados.preco_atual : null;
+  // Com a contagem ligada, a faixa manda: cada faixa tem o seu checkout com o preço dela.
+  const pelaFaixa = dados && dados.contagem_ativa && Number.isInteger(dados.faixa)
+    ? Math.min(97 + 10 * dados.faixa, TETO) : null;
+  const preco = pelaFaixa ?? (dados ? dados.preco_atual : null);
+  const link = linkDeCompra(preco);
+  todos('[data-comprar]').forEach((botao) => { botao.href = link; });
   CONFIG.PRECO_FASEMA = preco ? preco.toFixed(2).replace('.', ',') : '';
   mostrar('.com-preco', Boolean(preco));
   mostrar('.sem-preco', !preco);
-  mostrar('.com-contagem', Boolean(dados && dados.contagem_ativa));
+  const contando = Boolean(dados && dados.contagem_ativa);
+  const noTeto = contando && dados.proximo_preco === null;
+  const retaFinal = contando && !noTeto && dados.faltam <= CONTAR_QUANDO_FALTAREM;
+  mostrar('.barra', retaFinal);
+  mostrar('[data-faltam]', retaFinal || noTeto);
   todos('[data-preco]').forEach((el) => { el.textContent = preco ? reais(preco) : ''; });
   todos('[data-cta]').forEach((el) => {
     el.textContent = preco ? `Quero meu material por ${reais(preco)}` : 'Quero meu material';
@@ -65,17 +87,15 @@ function mostrarPreco(dados) {
   todos('[data-degrau]').forEach((el) => {
     const atual = Boolean(preco) && Math.abs(97 + 10 * Number(el.dataset.degrau) - preco) < 0.01;
     el.classList.toggle('atual', atual);
+    el.classList.toggle('feito', Boolean(preco) && 97 + 10 * Number(el.dataset.degrau) < preco - 0.01);
     if (atual) el.setAttribute('aria-current', 'step');
     else el.removeAttribute('aria-current');
   });
-  if (!dados || !dados.contagem_ativa) return;
+  if (!retaFinal && !noTeto) return;
 
-  todos('[data-faltam]').forEach((el) => {
-    el.textContent = textoDaMeta(dados);
-    el.hidden = false;
-  });
+  todos('[data-faltam]').forEach((el) => { el.textContent = textoDaMeta(dados); });
   const faltam = dados.faltam ?? 0;
-  const cheias = dados.proximo_preco === null ? 25 : Math.max(25 - faltam, 0);
+  const cheias = Math.max(25 - faltam, 0);
   todos('.barra').forEach((barra) => {
     barra.setAttribute('aria-valuenow', String(cheias));
     barra.querySelectorAll('i').forEach((casa, i) => casa.classList.toggle('cheia', i < cheias));
@@ -136,8 +156,8 @@ const ofertaFinal = oferta.cloneNode(true);
 ofertaFinal.id = 'oferta-final';
 document.getElementById('faq').before(ofertaFinal);
 
-const link = linkDeCompra();
-todos('[data-comprar]').forEach((botao) => { botao.href = link; });
+const linkInicial = linkDeCompra(97);
+todos('[data-comprar]').forEach((botao) => { botao.href = linkInicial; });
 
 mostrarContador();
 animarEntradas();
