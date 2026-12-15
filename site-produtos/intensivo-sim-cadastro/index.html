@@ -10,8 +10,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro · Grupo do Intensivo SIM · SimPIAUÍ 2027</title>
-  <link rel="stylesheet" href="/intensivo-sim-cadastro/assets/style.css">
+  <title>Pré-venda · Intensivo SIM · SimPIAUÍ 2027</title>
+  <link rel="stylesheet" href="/intensivo-sim-cadastro/assets/style.css?v=2">
   <script src="/intensivo-sim-cadastro/assets/site.js" defer></script>
 </head>
 <body class="landing cadastro" data-origem="cadastro-intensivo-sim">
@@ -19,10 +19,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3X2795"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-  <section class="dates" aria-label="Contagem regressiva para a prova">
+  <section class="dates" aria-label="Contagem regressiva para o lançamento">
     <p class="count" role="timer" aria-live="off">
-      <span class="hook">Quanto antes começar, melhor!</span>
-      <span>Faltam: <b id="cd-d">125</b> dias <b id="cd-h">00</b> horas <b id="cd-m">00</b> minutos <b id="cd-s">00</b> segundos para a prova</span>
+      <span class="hook">O lançamento é em 21/12, às 19h.</span>
+      <span id="cd-line">Faltam: <b id="cd-d">06</b> dias <b id="cd-h">09</b> horas <b id="cd-m">20</b> minutos <b id="cd-s">00</b> segundos para o lançamento</span>
     </p>
   </section>
   <main>
@@ -33,22 +33,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="titulo"><span>Nutrição vale</span> <span><mark>70%</mark> da prova</span></h1>
         <p class="lead">O Intensivo SIM te prepara para o cargo de <mark class="hl">Nutricionista</mark> do <mark class="hl">SimPIAUÍ</mark> 2027. Aula ao vivo toda semana, material de estudos que cobre todo o edital e rotina de estudo montada pela NubIA.</p>
         <div class="action">
-          <a class="cta" href="#form">Quero entrar no grupo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="cta" href="#form">Entrar na lista da pré-venda <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
           <p class="support">Nome, WhatsApp e email. Leva 20 segundos.</p>
         </div>
         <p class="reading">Leitura de 4 minutos. Comece pela conta da prova.</p>
       </div>
       <form class="sheet lead-form" id="form" novalidate>
-        <p class="form-title">Entre no grupo do WhatsApp</p>
-        <p class="form-sub">Preencha e você é levado direto para o grupo.</p>
+        <p class="form-title">Entre na lista de pré-venda</p>
+        <p class="form-sub">Preencha e você entra no grupo com os avisos do lançamento.</p>
         <label for="nome">Nome</label>
         <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome">
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
         <label for="telefone">WhatsApp</label>
         <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="(83) 99999-9999">
-        <button class="cta" type="submit" id="enviar">Quero entrar no grupo</button>
-        <p class="form-note">Seus dados servem para te adicionar no grupo e avisar das próximas aulas.</p>
+        <button class="cta" type="submit" id="enviar">Entrar na lista da pré-venda</button>
+        <p class="form-note">Você entra na lista e recebe o link de R$ 397 em 21/12, às 19h.</p>
+        <p class="form-note">Usamos seus dados para te avisar das próximas aulas.</p>
         <p class="form-msg" id="mensagem" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -120,8 +121,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="block" id="matricula" aria-labelledby="preco">
       <div class="wrap pair">
         <div>
-          <h2 class="price" id="preco"><mark>R$ 497</mark><span>, pagamento único</span></h2>
-          <p>O intensivo cobre uma prova que acontece em 125 dias. Dividido pelos dias de preparação, R$ 497 dão R$ 3,98 por dia. O salário do cargo no quadro de vagas começa em R$ 1.800,00.</p>
+          <h2 class="prices-label" id="preco">Valores</h2>
+          <table class="ladder" aria-label="Valores do Intensivo SIM">
+            <tbody>
+              <tr class="hot"><th scope="row">Lançamento, 21/12 às 19h</th><td>R$ 397</td></tr>
+              <tr><th scope="row">Lote 1</th><td>R$ 447</td></tr>
+              <tr><th scope="row">Depois do lote 1</th><td>R$ 497</td></tr>
+            </tbody>
+          </table>
+          <p class="ladder-note">O valor de R$ 397 vale só em 21/12, a partir das 19h. Quem está na lista recebe o link nesse dia.</p>
           <ul class="checklist">
           <li>aula ao vivo semanal,</li>
           <li>PDF de estudo,</li>
@@ -130,9 +138,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>check-list</li>
           <li>e grupo aberto.</li>
           </ul>
-          <p>A entrada no grupo é pelo cadastro acima. O intensivo é contratado depois, no checkout da Kiwify.</p>
+          <p>Quem está na lista recebe o link de R$ 397 em 21/12, às 19h. A entrada na lista é pelo formulário no topo da página.</p>
           <div class="action">
-          <a class="cta" href="#form">Quero entrar no grupo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="cta" href="#form">Entrar na lista da pré-venda <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
         </div>
         <div>
@@ -195,7 +203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 id="chamada">A prova é em 18 ou 25 de abril. Faltam 125 dias para a <mark>primeira data.</mark></h2>
         <p>O caderno 48 é o mesmo para todas as nutricionistas inscritas no SimPIAUÍ, e 70 dos 100 pontos estão em 30 questões de Nutrição.</p>
         <div class="action">
-          <a class="cta" href="#form">Quero entrar no grupo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="cta" href="#form">Entrar na lista da pré-venda <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
           <p class="support">Nome, WhatsApp e email. Leva 20 segundos.</p>
         </div>
         <footer id="fontes">
@@ -208,8 +216,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </main>
   <script>
     (() => {
-      const target = new Date('2027-04-18T00:00:00-03:00').getTime();
+      const target = new Date('2026-12-21T19:00:00-03:00').getTime();
       const parts = ['cd-d', 'cd-h', 'cd-m', 'cd-s'].map((id) => document.getElementById(id));
+      const line = document.getElementById('cd-line');
+      const hook = document.querySelector('.dates .hook');
       if (!parts[0]) return;
       const tick = () => {
         const left = Math.max(0, target - Date.now());
@@ -218,6 +228,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const h = Math.floor((s % 86400) / 3600);
         const m = Math.floor((s % 3600) / 60);
         const sec = s % 60;
+        if (left === 0) {
+          if (hook) hook.textContent = 'O preço de lançamento está no ar.';
+          if (line) line.textContent = 'Entre na lista e receba o link de R$ 397.';
+          return;
+        }
         [d, h, m, sec].forEach((v, i) => { parts[i].textContent = String(v).padStart(2, '0'); });
       };
       tick();
