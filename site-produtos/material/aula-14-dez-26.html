@@ -21,15 +21,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body { background: var(--ink); min-height: 100vh; }
   .mat { display: grid; min-height: 100vh; min-height: 100svh; }
 
-  /* coluna esquerda: Intensivo SIM */
-  .promo { background: linear-gradient(160deg, var(--forest) 0%, var(--ink) 62%); color: var(--on-dark); padding: clamp(24px, 7vw, 56px) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 50vh; min-height: 50svh; }
-  .promo .tag-int { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font: 700 0.78rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); }
-  .promo h2 { font-size: clamp(2.2rem, 8vw, 3.4rem); }
-  .promo h2 .hl { background: var(--lime); color: var(--ink); padding: 0 0.12em; }
-  .promo-lead { color: var(--on-dark-muted); font-size: clamp(0.98rem, 2.6vw, 1.08rem); line-height: 1.55; max-width: 42ch; }
-  .promo-btn { margin-top: 8px; width: fit-content; max-width: 100%; }
-  .promo-note { color: var(--on-dark-muted); font-size: 0.88rem; }
-  .promo-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: 6px; color: var(--lime); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--lime); padding-bottom: 2px; }
+  /* fontes do Intensivo SIM (da página de cadastro) */
+  @font-face { font-family: Archivo; src: url(/intensivo-sim-cadastro/assets/fonts/archivo-latin-standard-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url(/intensivo-sim-cadastro/assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+  /* coluna esquerda: propaganda do Intensivo SIM, nas cores da página de cadastro */
+  .promo { background: #1b1f55; color: #f7f3ea; padding: clamp(24px, 7vw, 56px) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 50vh; min-height: 50svh; }
+  .promo .eyebrow { font: 700 0.8125rem/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #f47521; }
+  .promo-title { font-family: Archivo, "Barlow Condensed", system-ui, sans-serif; font-weight: 700; font-size: clamp(2.3rem, 8.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; font-variation-settings: 'wdth' 90; color: #f7f3ea; }
+  .promo-title span { display: block; }
+  .promo-title mark { position: relative; isolation: isolate; color: #1b1f55; background: transparent; white-space: nowrap; }
+  .promo-title mark::before { content: ""; position: absolute; z-index: -1; inset: 4% -0.045em 0; background: #f47521; transform: skew(-6deg) rotate(-1.4deg); }
+  .promo-lead { color: #ece6d8; font-size: clamp(1rem, 2.4vw, 1.08rem); line-height: 1.55; max-width: 44ch; }
+  .promo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; max-width: 100%; min-height: 48px; margin-top: 4px; padding: 0.75rem 1.25rem; border-radius: 4px; background: #f47521; color: #1b1f55; font: 700 1rem/1.3 Inter, system-ui, sans-serif; letter-spacing: -0.025em; text-decoration: none; transition: background 0.2s; }
+  .promo-btn:hover { background: #f7f3ea; }
+  .promo-btn svg { width: 20px; height: 20px; flex: none; }
+  .promo-note { color: #ece6d8; font: 500 0.8125rem/1.45 "JetBrains Mono", ui-monospace, monospace; max-width: 44ch; }
+  .promo-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: 4px; color: #f47521; font-weight: 700; text-decoration: none; border-bottom: 2px solid #f47521; padding-bottom: 2px; }
   .promo-link svg { width: 18px; height: 18px; }
   @media (max-width: 959px) {
     .promo-lead, .promo-btn, .promo-note { display: none; }
@@ -76,10 +84,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <main class="mat">
   <aside class="promo" aria-label="Intensivo SIM">
-    <span class="tag-int">Intensivo SIM</span>
-    <h2 class="h-display">Nutrição vale <span class="hl">70%</span> da prova</h2>
+    <p class="eyebrow">Intensivo SIM</p>
+    <h2 class="promo-title"><span>Nutrição vale</span><span><mark>70%</mark> da prova</span></h2>
     <p class="promo-lead">As 30 questões de específicas valem 70 dos 100 pontos. O Intensivo SIM é a turma do Mentor Nutri para o cargo de Nutricionista do SimPIAUÍ 2027: aula ao vivo toda semana, PDF do edital inteiro e a NubIA para montar a sua rotina até a prova.</p>
-    <a class="btn promo-btn" href="/intensivo-sim-cadastro" target="_blank" rel="noopener"><span>Saiba mais sobre o Intensivo SIM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="promo-btn" href="/intensivo-sim-cadastro" target="_blank" rel="noopener"><span>Saiba mais sobre o Intensivo SIM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="promo-note">Pré-venda: R$ 397 em 21/12, a partir das 19h.</p>
     <a class="promo-link" href="/intensivo-sim-cadastro" target="_blank" rel="noopener">saiba mais<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </aside>
