@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pré-venda · Intensivo SIM · SimPIAUÍ 2027</title>
-  <link rel="stylesheet" href="/intensivo-sim-cadastro/assets/style.css?v=2">
+  <link rel="stylesheet" href="/intensivo-sim-cadastro/assets/style.css?v=3">
   <script src="/intensivo-sim-cadastro/assets/site.js" defer></script>
 </head>
 <body class="landing cadastro" data-origem="cadastro-intensivo-sim">
@@ -22,7 +22,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="dates" aria-label="Contagem regressiva para o lançamento">
     <p class="count" role="timer" aria-live="off">
       <span class="hook">O lançamento é em 21/12, às 19h.</span>
-      <span id="cd-line">Faltam: <b id="cd-d">06</b> dias <b id="cd-h">09</b> horas <b id="cd-m">20</b> minutos <b id="cd-s">00</b> segundos para o lançamento</span>
+      <span id="cd-line">Faltam: <b id="cd-d">06</b> dias <b id="cd-h">09</b> horas <b id="cd-m">20</b> minutos <b id="cd-s">00</b> segundos</span>
     </p>
   </section>
   <main>
@@ -285,12 +285,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           if (!r.ok) throw new Error('http ' + r.status);
           const dados = await r.json().catch(() => ({}));
           const link = dados && dados.whatsapp && dados.whatsapp !== 'PENDENTE' ? dados.whatsapp : GRUPO;
-          if (link && link !== 'PENDENTE') {
-            msg.textContent = 'Cadastro pronto. Abrindo o grupo...';
-            window.location.href = link;
-          } else {
-            msg.textContent = 'Cadastro pronto. O link do grupo chega em instantes no seu WhatsApp.';
-          }
+
+          // Evento de Lead no GTM: só depois que o cadastro foi aceito. A ida ao grupo espera o GTM
+          // terminar de disparar as tags (eventCallback), com tempo máximo para nunca prender a pessoa.
+          const dl = (window.dataLayer = window.dataLayer || []);
+          let foi = false;
+          const seguir = () => {
+            if (foi) return;
+            foi = true;
+            if (link && link !== 'PENDENTE') {
+              msg.textContent = 'Cadastro pronto. Abrindo o grupo...';
+              window.location.href = link;
+            } else {
+              msg.textContent = 'Cadastro pronto. O link do grupo chega em instantes no seu WhatsApp.';
+            }
+          };
+          dl.push({
+            event: 'generate_lead',
+            event_id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+            content_name: 'Intensivo SIM · Pré-venda',
+            content_category: 'pre-venda',
+            pagina_origem: origem,
+            eventCallback: seguir,
+            eventTimeout: 1500,
+          });
+          setTimeout(seguir, 1500);
         } catch (err) {
           falha('Não conseguimos enviar agora. Tente de novo em instantes.');
         }

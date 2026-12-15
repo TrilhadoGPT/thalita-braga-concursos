@@ -427,6 +427,7 @@ progress::-moz-progress-bar { background: var(--lime); }
 }
 @media (min-width: 62rem) {
   .pair { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+  .cadastro .hero .action { display: none; }
   .hero h1 { font-size: clamp(2.5rem, 5.3vw, 4.5rem); }
   .facts { grid-template-columns: .85fr 1.1fr 1.1fr 1.35fr 1.6fr; gap: 0; }
   .facts li { border: 0; padding: 0 1.4vw; }
