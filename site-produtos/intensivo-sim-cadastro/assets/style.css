@@ -219,6 +219,8 @@ th, td { padding: .7em 0; border-bottom: var(--rule); }
 /* Escada de preço */
 .prices-label { font-family: var(--mono); font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 .4rem; }
 .ladder { width: 100%; margin: .6rem 0 .8rem; border-collapse: collapse; }
+.ladder thead th { font: 600 .8125rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ladder thead th:last-child { text-align: right; }
 .ladder th, .ladder td { padding: .5em 0; border-bottom: var(--rule); text-align: left; }
 .ladder td { text-align: right; font-family: var(--mono); font-weight: 600; }
 .ladder tbody th { font-weight: 500; }
@@ -238,6 +240,13 @@ th, td { padding: .7em 0; border-bottom: var(--rule); }
 .lead-form input:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 .lead-form .cta { margin-top: 1rem; border: 0; cursor: pointer; font: 600 1rem/1.2 Inter, system-ui, sans-serif; }
 .lead-form .cta[disabled] { opacity: .65; cursor: progress; }
+.example { border-left: 4px solid var(--lime); padding-left: 1rem; margin-top: 1em; font-size: .95em; }
+.facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts.three li:last-child { grid-column: auto; }
+.facts.three li strong { display: block; line-height: 1; }
+.facts.three li:last-child strong { font-size: inherit; }
+.group-link { margin-top: .8rem; }
+.group-link[hidden] { display: none; }
 .form-note { font-size: .8125rem; color: var(--muted); margin-top: .55rem; }
 .form-price { font: 600 .75rem/1.4 var(--mono); color: var(--ink); margin-top: .35rem; }
 .form-msg { font: 600 .9375rem/1.3 Inter, system-ui, sans-serif; color: var(--green); min-height: 1.3em; margin-top: .2rem; }
@@ -501,3 +510,11 @@ footer .brand { width: clamp(7rem, 12vw, 9rem); margin-bottom: 1.4rem; }
 .authors .syllabus li:first-child { grid-column: auto; }
 @media (max-width: 39.99rem) { .authors .syllabus { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 39.99rem) { .entregas .syllabus { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 40rem) {
+  .cadastro .score { table-layout: auto; font-size: .95rem; }
+  .cadastro .score th:first-child { width: auto; }
+  .cadastro .score thead th { font-size: .68rem; letter-spacing: 0; }
+}
+.privacidade h3 { margin-top: 2.2rem; }
+.privacidade h1 { margin-bottom: .8rem; }
