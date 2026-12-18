@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WM3X2795');</script>
+<!-- End Google Tag Manager -->
+<title>Live: o edital do SES-DF destrinchado | Mentor Nutri</title>
+<meta name="description" content="Cadastre-se para receber o acesso à live que destrincha o edital do concurso da Secretaria de Saúde do Distrito Federal.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f7f2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Live: o edital do SES-DF destrinchado | Mentor Nutri">
+<meta property="og:description" content="Cadastre-se para receber o acesso à live que destrincha o edital do concurso da Secretaria de Saúde do Distrito Federal.">
+<link rel="icon" href="/assets/mentor-nutri-logo.webp">
+<link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/live-ses-df/assets/live.css?v=1">
+</head>
+<body data-origem="cadastro-ses-df-1">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3X2795"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <canvas id="contorno" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="top">
+      <div class="brand"><img src="/assets/mentor-nutri-logo.webp" alt="" width="240" height="240">Mentor Nutri</div>
+      <span class="pill">Ao vivo</span>
+    </header>
+    <main class="main">
+      <div>
+        <p class="eyebrow">Live ao vivo · Concurso SES-DF</p>
+        <h1>O edital do <span class="nb">SES-DF</span>, <mark>destrinchado</mark> ao vivo.</h1>
+        <p class="lead">Cadastre-se para receber o acesso à live que destrincha o edital do concurso da Secretaria de Saúde do Distrito Federal.</p>
+      </div>
+      <form class="card" id="form" novalidate>
+        <p class="card-title">Receba o acesso</p>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@email.com">
+        <label for="telefone">WhatsApp com DDD</label>
+        <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" required placeholder="(61) 99999-9999">
+        <div class="hp" aria-hidden="true"><label>Empresa<input name="empresa" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="cta" type="submit" id="enviar">Quero receber o acesso <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <p class="msg" id="mensagem" role="status" aria-live="polite"></p>
+        <p class="nota">Depois do cadastro, você entra no grupo do WhatsApp onde sai o link da live.</p>
+        <p class="nota">Usamos seus dados para enviar o acesso e avisar das próximas aulas.</p>
+      </form>
+    </main>
+  </div>
+  <script src="/live-ses-df/assets/contorno.js?v=1" defer></script>
+  <script>
+    (() => {
+      const form = document.getElementById('form');
+      const msg = document.getElementById('mensagem');
+      const btn = document.getElementById('enviar');
+      const tel = document.getElementById('telefone');
+      const WEBHOOK = 'https://maestro.trilhadogpt.com/webhook/intensivo-sim-cadastro';
+      const DESTINO = '/ses-df-grupo';
+      const q = new URLSearchParams(location.search);
+      const utm = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => { utm[k] = q.get(k) || ''; });
+      const origem = document.body.dataset.origem;
+      const campos = [form.nome, form.email, tel];
+
+      const mascara = (v) => {
+        const d = v.replace(/\D/g, '').slice(0, 11);
+        if (!d) return '';
+        if (d.length <= 2) return '(' + d;
+        if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+        return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+      };
+      tel.addEventListener('input', () => { tel.value = mascara(tel.value); });
+
+      const falha = (campo, texto) => {
+        campos.forEach((c) => c.removeAttribute('aria-invalid'));
+        if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+        msg.dataset.erro = '1';
+        msg.textContent = texto;
+        btn.disabled = false;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.empresa.value) return;
+        const nome = form.nome.value.trim();
+        const email = form.email.value.trim();
+        const telefone = tel.value.replace(/\D/g, '');
+        msg.removeAttribute('data-erro');
+        if (nome.length < 2) return falha(form.nome, 'Digite seu nome.');
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return falha(form.email, 'Confira o email.');
+        if (!/^[1-9][1-9]9\d{8}$/.test(telefone)) return falha(tel, 'Digite o WhatsApp com DDD e 9 dígitos. Exemplo: (61) 99999-9999.');
+        campos.forEach((c) => c.removeAttribute('aria-invalid'));
+        btn.disabled = true;
+        msg.textContent = 'Enviando...';
+        try {
+          const ctl = new AbortController();
+          const limite = setTimeout(() => ctl.abort(), 15000);
+          const r = await fetch(WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome, email, telefone, pagina_origem: origem, ...utm }),
+            signal: ctl.signal,
+          });
+          clearTimeout(limite);
+          if (!r.ok) throw new Error('http ' + r.status);
+
+          // Lead no GTM só depois do cadastro aceito; a ida ao destino espera o GTM, com limite de 1,5 s.
+          const dl = (window.dataLayer = window.dataLayer || []);
+          let foi = false;
+          const seguir = () => {
+            if (foi) return;
+            foi = true;
+            msg.textContent = 'Cadastro pronto. Abrindo...';
+            window.location.href = DESTINO;
+          };
+          try { sessionStorage.setItem('live_ses_df_utm', JSON.stringify(utm)); } catch (_) {}
+          dl.push({
+            event: 'generate_lead',
+            event_id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+            content_name: 'Live SES-DF · Grupo',
+            content_category: 'live-ses-df',
+            pagina_origem: origem,
+            ...utm,
+            eventCallback: seguir,
+            eventTimeout: 1500,
+          });
+          setTimeout(seguir, 1500);
+        } catch (err) {
+          falha(null, 'Não conseguimos enviar agora. Tente de novo em instantes.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

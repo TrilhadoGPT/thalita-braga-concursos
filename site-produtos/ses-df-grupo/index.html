@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WM3X2795');</script>
+<!-- End Google Tag Manager -->
+<title>Acesse o grupo para receber o link da live | Mentor Nutri</title>
+<meta name="description" content="Falta um passo: entre no grupo do WhatsApp para receber o link da live.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f7f2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Acesse o grupo para receber o link da live | Mentor Nutri">
+<meta property="og:description" content="Falta um passo: entre no grupo do WhatsApp para receber o link da live.">
+<link rel="icon" href="/assets/mentor-nutri-logo.webp">
+<link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/live-ses-df/assets/live.css?v=1">
+<noscript><meta http-equiv="refresh" content="6;url=https://chat.whatsapp.com/BPNsJGDRXBYCnfEf9Ke869"></noscript>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3X2795"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <canvas id="contorno" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="top">
+      <div class="brand"><img src="/assets/mentor-nutri-logo.webp" alt="" width="240" height="240">Mentor Nutri</div>
+      <span class="pill">Ao vivo</span>
+    </header>
+    <main class="main">
+      <div class="wait">
+        <p class="eyebrow">Cadastro feito · Falta um passo</p>
+        <h1>Acesse o grupo para <mark>receber o link</mark> da live.</h1>
+        <p class="lead">Você entra no grupo do WhatsApp em instantes. É lá que o link da live é enviado.</p>
+        <p class="count" id="segundos" role="timer" aria-live="off">6</p>
+        <div class="bar" id="barra" aria-hidden="true"><i></i></div>
+        <p class="nota">Abrindo o grupo em segundos.</p>
+        <a class="cta" id="entrar" href="https://chat.whatsapp.com/BPNsJGDRXBYCnfEf9Ke869">Entrar no grupo agora <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <p class="nota">Se o WhatsApp não abrir sozinho, toque no botão.</p>
+      </div>
+    </main>
+  </div>
+  <script src="/live-ses-df/assets/contorno.js?v=1" defer></script>
+  <script>
+    (() => {
+      const GRUPO = 'https://chat.whatsapp.com/BPNsJGDRXBYCnfEf9Ke869';
+      const TOTAL = 6;
+      const num = document.getElementById('segundos');
+      const barra = document.getElementById('barra');
+      const ini = Date.now();
+      let utm = {};
+      try { utm = JSON.parse(sessionStorage.getItem('live_ses_df_utm') || '{}'); } catch (_) {}
+      let foi = false;
+      const ir = () => {
+        if (foi) return;
+        foi = true;
+        const dl = (window.dataLayer = window.dataLayer || []);
+        dl.push({ event: 'abrir_grupo', content_name: 'Live SES-DF · Grupo', content_category: 'live-ses-df', pagina_origem: 'ses-df-grupo', ...utm, eventCallback: () => { window.location.href = GRUPO; }, eventTimeout: 800 });
+        setTimeout(() => { window.location.href = GRUPO; }, 900);
+      };
+      document.getElementById('entrar').addEventListener('click', () => { foi = true; });
+      const tick = () => {
+        const resta = Math.max(0, Math.ceil(TOTAL - (Date.now() - ini) / 1000));
+        num.textContent = String(resta);
+        if (resta <= 0) ir();
+      };
+      requestAnimationFrame(() => barra.classList.add('run'));
+      tick();
+      const id = setInterval(() => { tick(); if (foi) clearInterval(id); }, 250);
+    })();
+  </script>
+</body>
+</html>
