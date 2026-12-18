@@ -36,7 +36,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </header>
     <main class="main">
       <div>
-        <p class="eyebrow">Live ao vivo · Concurso SES-DF</p>
+        <p class="eyebrow">Live · Concurso SES-DF</p>
         <h1>O edital do <span class="nb">SES-DF</span>, <mark>destrinchado</mark> ao vivo.</h1>
         <p class="quando">Live dia 18/12, às 20h</p>
         <p class="lead">Cadastre-se para receber o acesso à live que destrincha o edital do concurso da Secretaria de Saúde do Distrito Federal.</p>
@@ -45,10 +45,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="card-title form-title">Receba o acesso</p>
         <label for="nome">Nome</label>
         <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
         <label for="telefone">WhatsApp com DDD</label>
-        <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="(61) 99999-9999">
+        <input id="telefone" name="telefone" type="tel" inputmode="numeric" enterkeyhint="go" autocomplete="tel" required placeholder="(61) 99999-9999">
         <button class="cta" type="submit" id="enviar">Entrar na live <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         <p class="msg form-msg" id="mensagem" role="status" aria-live="polite"></p>
         <a class="cta group-link" id="abrir-destino" href="https://app.zoom.us/wc/join/82398623464" hidden>Entrar na live</a>
@@ -89,7 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       };
       tel.addEventListener('input', () => { tel.value = mascara(tel.value); });
 
-      const campos = [form.nome, form.email, tel];
+      const campos = [form.nome, tel];
       const falha = (campo, texto) => {
         campos.forEach((c) => c.removeAttribute('aria-invalid'));
         if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
@@ -97,23 +95,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         msg.textContent = texto;
         btn.disabled = false;
       };
+      // voltar pelo botão do navegador não pode deixar o botão travado
+      addEventListener('pageshow', (e) => { if (e.persisted) { btn.disabled = false; msg.textContent = ''; abrir.hidden = true; } });
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         if (btn.disabled) return;
         const nome = form.nome.value.trim();
-        const email = form.email.value.trim();
         const telefone = digitos(tel.value);
         msg.removeAttribute('data-erro');
         if (nome.length < 2) return falha(form.nome, 'Digite seu nome.');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return falha(form.email, 'Confira o email.');
         if (!/^[1-9][1-9]9\d{8}$/.test(telefone)) return falha(tel, 'Digite o WhatsApp com DDD e 9 dígitos. Exemplo: (61) 99999-9999.');
         campos.forEach((c) => c.removeAttribute('aria-invalid'));
         btn.disabled = true;
-        msg.textContent = 'Enviando...';
+        msg.textContent = 'Abrindo...';
         try { sessionStorage.setItem('live_ses_df_utm', JSON.stringify(utm)); } catch (_) {}
 
-        // 1) Evento do GTM: sozinho, com limite de 1,5 s. Nunca trava o resto.
+        let foi = false;
+        const ir = () => { if (foi) return; foi = true; window.location.href = DESTINO; };
+
+        // 1) Webhook: sai agora e ninguém espera a resposta. O keepalive deixa o envio terminar
+        //    mesmo depois da troca de página. Navegador sem keepalive espera no máximo 2 s.
+        const temKeepalive = typeof Request !== 'undefined' && 'keepalive' in Request.prototype;
+        const webhook = new Promise((pronto) => {
+          try {
+            fetch(WEBHOOK, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ nome, telefone, pagina_origem: origem, ...utm }),
+              keepalive: true,
+            }).then(() => pronto(), () => pronto());
+          } catch (_) { pronto(); }
+          if (temKeepalive) pronto(); else setTimeout(pronto, 2000);
+        });
+
+        // 2) Evento do GTM: sai agora, com limite de 0,5 s para a tag registrar.
         const gtm = new Promise((pronto) => {
           try {
             dl.push({
@@ -124,31 +140,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               pagina_origem: origem,
               ...utm,
               eventCallback: pronto,
-              eventTimeout: 1500,
+              eventTimeout: 500,
             });
           } catch (_) { pronto(); }
-          setTimeout(pronto, 1500);
+          setTimeout(pronto, 500);
         });
 
-        // 2) Webhook: sozinho, com limite de 6 s. Se falhar, a pessoa segue assim mesmo.
-        const webhook = new Promise((pronto) => {
-          const ctl = new AbortController();
-          const limite = setTimeout(() => ctl.abort(), 6000);
-          fetch(WEBHOOK, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nome, email, telefone, pagina_origem: origem, ...utm }),
-            keepalive: true,
-            signal: ctl.signal,
-          }).then((r) => pronto(r.ok)).catch(() => pronto(false)).finally(() => clearTimeout(limite));
-        });
-
-        // 3) Redirecionamento: por último, quando o GTM e o webhook terminaram (ou estouraram o limite).
-        Promise.all([gtm, webhook]).then(() => {
-          msg.textContent = 'Cadastro pronto. Abrindo...';
-          abrir.hidden = false;
-          window.location.href = DESTINO;
-        });
+        // 3) Redirecionamento automático, logo que o evento saiu. Trava de segurança em 2,5 s.
+        Promise.all([gtm, webhook]).then(ir);
+        setTimeout(() => { abrir.hidden = false; msg.textContent = 'Se não abrir sozinho, toque no botão abaixo.'; ir(); }, 2500);
       });
     })();
   </script>
