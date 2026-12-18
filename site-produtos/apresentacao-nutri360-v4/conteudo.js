@@ -54,22 +54,22 @@ window.OFERTA = {
     ]
   },
 
-  // "Encontros ao vivo periódicos" saiu da lista; o Intensivo SIM entra na tela de valores.
+  // "Encontros ao vivo periódicos" saiu da lista. Diretrizes entra na lista por R$ 27.
   valores: [
     { nome: "NubIA, a nossa IA de rotina e cronograma", detalhe: "R$ 30 por mês", valor: 360 },
     { nome: "Apostila SUS Descomplicado", valor: 37.9 },
     { nome: "Apostila de Português", valor: 29.9 },
     { nome: "2.970 questões FGV e 991 Cesgranrio", valor: 49.9 },
+    { nome: "Diretrizes e Consensos em Nutrição, comentados", valor: 27 },
     { nome: "Gravações das aulas de segunda", valor: null },
     { nome: "Simulados", valor: null },
     { nome: "Radar de concursos em todo o território nacional", valor: null },
     { nome: "Suporte", valor: null, rotulo: "Exclusivo", destaque: true }
   ],
 
-  tituloPrimeiros: "Só até 23:59h de hoje",
+  // só o Intensivo SIM fica em destaque: o acesso gratuito vale somente hoje
   primeiros: [
-    { quem: "Bônus exclusivo", nome: "Diretrizes e Consensos em Nutrição, comentados", valor: 27 },
-    { quem: "Acesso gratuito", nome: "Intensivo SIM", valor: 497 }
+    { quem: "Só hoje", nome: "Acesso gratuito ao Intensivo SIM", valor: 497 }
   ],
 
   preparatorio: { nome: "Nutri360", detalhe: "preparatório de Nutrição", valor: 1497 },

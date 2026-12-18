@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=d70d8d36">
+<link rel="stylesheet" href="deck.css?v=037168b5">
 </head>
 <body class="palco">
 
@@ -71,7 +71,7 @@
   </section>
 
   <!-- 3 · 25 módulos: igual ao v3 -->
-  <section class="slide mesa-verde" data-nome="25 módulos">
+  <section class="slide mesa-verde" data-nome="25 módulos" data-inicio="1">
     <h2 class="titulo creme-t" style="left:110px;top:56px;width:1200px;font-size:100px">25 módulos em 5 blocos</h2>
     <div class="contador" aria-label="Módulos mostrados"><b id="qtd-mod">0</b><span>de 25</span></div>
     <ol id="trilho" class="trilho"></ol>
@@ -81,7 +81,6 @@
   <!-- 4 · Recapitulando: um movimento só, cerca de 3 s -->
   <section class="slide mesa-verde" data-nome="Recapitulando" data-auto="3000">
     <div class="papel creme" style="left:120px;top:70px;width:1680px;height:940px;--rot:-.4deg"></div>
-    <div class="fita fita-grade" style="left:86px;top:56px;--rot:-34deg"></div>
     <h2 class="titulo verde" style="left:220px;top:122px;width:1500px;font-size:92px">Tudo o que vai com você</h2>
     <ul class="recap" style="left:230px;top:274px;width:720px">
       <li class="peca" data-step="1" data-fx="check"><span>25 módulos em vídeo-aula,<br>com 189 aulas</span></li>
@@ -98,11 +97,11 @@
       <li class="peca" data-step="10" data-fx="check">2.970 questões FGV e 991 Cesgranrio</li>
       <li class="peca" data-step="11" data-fx="check">Radar de concursos em todo o território nacional</li>
     </ul>
-    <div class="peca carimbo carimbo-recap" id="carimbo-recap" data-step="12" data-fx="carimbo" style="left:240px;top:820px;--rot:-4deg"></div>
+    <div class="peca carimbo carimbo-recap" id="carimbo-recap" data-step="12" data-fx="carimbo" style="left:1060px;top:810px;--rot:-4deg"></div>
   </section>
 
   <!-- 5 · Intensivo SIM: acesso gratuito para quem entrar hoje (dois cliques) -->
-  <section class="slide mesa-verde" data-nome="Intensivo SIM: acesso gratuito">
+  <section class="slide mesa-verde" data-nome="Intensivo SIM: acesso gratuito" data-auto="3000">
     <div class="peca etiqueta" style="left:110px;top:120px;width:290px;height:116px;--rot:-3deg"><div class="papel salmao cheio"></div><p>Bônus</p></div>
     <h2 class="titulo creme-t" style="left:110px;top:290px;width:900px;font-size:100px">Disponível para quem entrar hoje <mark class="marca on-load escura">até 23:59h</mark></h2>
     <p class="chamada" style="left:114px;top:628px;width:940px;font-size:52px">Acesso gratuito ao <em>Intensivo SIM</em></p>
@@ -114,10 +113,10 @@
       <ul id="disciplinas" class="recap disc"></ul>
     </article>
 
-    <p class="peca mao clara escada-rotulo" data-step="2" data-fx="subir" style="left:114px;top:746px">O valor do Intensivo SIM</p>
-    <div class="peca ticket" data-escada="0" data-step="2" data-fx="colar" style="left:110px;top:812px;width:290px;height:200px;--rot:-1.4deg;--d:0s"><div class="papel creme cheio"></div><small></small><em></em><b></b></div>
-    <div class="peca ticket" data-escada="1" data-step="2" data-fx="colar" style="left:424px;top:806px;width:290px;height:200px;--rot:1.2deg;--d:.16s"><div class="papel salmao cheio"></div><small></small><em></em><b></b></div>
-    <div class="peca ticket" data-escada="2" data-step="2" data-fx="colar" style="left:738px;top:812px;width:290px;height:200px;--rot:-.8deg;--d:.32s"><div class="papel lima cheio"></div><small></small><em></em><b></b></div>
+    <p class="peca mao clara escada-rotulo" data-step="2" data-fx="subir" data-atraso="1500" style="left:114px;top:746px">O valor do Intensivo SIM</p>
+    <div class="peca ticket" data-escada="0" data-step="2" data-atraso="1700" data-fx="colar" style="left:110px;top:812px;width:290px;height:200px;--rot:-1.4deg"><div class="papel creme cheio"></div><small></small><em></em><b></b></div>
+    <div class="peca ticket" data-escada="1" data-step="2" data-atraso="1900" data-fx="colar" style="left:424px;top:806px;width:290px;height:200px;--rot:1.2deg"><div class="papel salmao cheio"></div><small></small><em></em><b></b></div>
+    <div class="peca ticket" data-escada="2" data-step="2" data-atraso="2100" data-fx="colar" style="left:738px;top:812px;width:290px;height:200px;--rot:-.8deg"><div class="papel lima cheio"></div><small></small><em></em><b></b></div>
   </section>
 
   <!-- 6 · Valores e preço: primeiro movimento (painel, ~5 s), depois um clique para o preço (~5 s) -->
@@ -159,7 +158,7 @@
 <div id="progresso"><i></i></div>
 <nav id="mapa" hidden aria-label="Ir para uma tela"><ol></ol></nav>
 
-<script src="conteudo.js?v=2d09544e"></script>
-<script src="deck.js?v=5cfa330d"></script>
+<script src="conteudo.js?v=8fce4c11"></script>
+<script src="deck.js?v=e8581479"></script>
 </body>
 </html>

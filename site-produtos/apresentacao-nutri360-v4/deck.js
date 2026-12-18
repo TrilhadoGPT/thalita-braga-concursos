@@ -86,7 +86,7 @@
     listaValores.append(li);
   });
   const primeiros = document.getElementById("primeiros");
-  primeiros.append(revelar(novo("h3", "", cfg.tituloPrimeiros), ordem + 1, "subir"));
+  if (cfg.tituloPrimeiros) primeiros.append(revelar(novo("h3", "", cfg.tituloPrimeiros), ordem + 1, "subir"));
   cfg.primeiros.forEach((item) => {
     const art = revelar(novo("article", "peca"), ++ordem, "colar");
     art.append(novo("small", "", item.quem), novo("strong", "", item.nome), etiquetaValor(item));
@@ -211,7 +211,7 @@
   const total = (s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step));
   // data-auto = duração (ms) do movimento que roda sozinho ao entrar na tela
   // data-auto-ate = até que passo o movimento vai (padrão: todos); o resto continua no clique
-  const piso = (s) => (+s.dataset.auto ? +s.dataset.autoAte || total(s) : 0);
+  const piso = (s) => (+s.dataset.auto ? +s.dataset.autoAte || total(s) : +s.dataset.inicio || 0);
 
   // cada item do movimento ganha o seu atraso, espalhados do começo ao fim da duração
   slides.forEach((s) => {
@@ -220,7 +220,7 @@
     const ate = piso(s), ini = 250, fim = dur - 650;
     s.querySelectorAll("[data-step]").forEach((e) => {
       const k = +e.dataset.step;
-      if (k <= ate) e.dataset.atraso = Math.round(ini + (ate > 1 ? ((k - 1) / (ate - 1)) * (fim - ini) : 0));
+      if (k <= ate && e.dataset.atraso === undefined) e.dataset.atraso = Math.round(ini + (ate > 1 ? ((k - 1) / (ate - 1)) * (fim - ini) : 0));
     });
   });
 

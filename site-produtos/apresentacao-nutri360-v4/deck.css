@@ -192,7 +192,7 @@ ul, ol { list-style: none; }
 .recap + .recap::before { content: ""; position: absolute; left: -36px; top: 0; bottom: 0; border-left: 2px dashed rgba(16,59,48,.35); }
 
 /* produtos e valores */
-.valores { left: 110px; top: 160px; width: 1180px; display: grid; grid-auto-rows: 68px; gap: 6px; }
+.valores { left: 110px; top: 160px; width: 1180px; display: grid; grid-auto-rows: 60px; gap: 6px; }
 .valores li { display: flex; align-items: center; gap: 22px; padding: 0 30px; background: var(--creme); border-radius: 8px; box-shadow: 0 6px 12px rgba(0,0,0,.26); }
 .valores li:nth-child(even) { background: var(--branco); }
 .valores .nome { font-family: var(--serif); font-size: 31px; line-height: 1.1; white-space: nowrap; }
@@ -201,7 +201,7 @@ ul, ol { list-style: none; }
 .valor { font-family: var(--cond); font-weight: 800; font-size: 42px; color: var(--verde); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .valor .sem { font-size: 30px; text-transform: uppercase; }
 .valor .sem.destaque { font-size: 36px; color: #c8341f; letter-spacing: .04em; }
-.primeiros { left: 1330px; top: 160px; width: 480px; height: 586px; display: flex; flex-direction: column; gap: 12px; }
+.primeiros { left: 1330px; top: 160px; width: 480px; height: 588px; display: flex; flex-direction: column; gap: 12px; }
 .primeiros h3 { font-family: var(--mao); font-weight: 700; font-size: 46px; color: var(--lima); text-align: center; line-height: 1; padding-bottom: 2px; }
 .primeiros article { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 0 30px; border-radius: 12px; background: var(--salmao); box-shadow: 0 12px 20px rgba(0,0,0,.28); }
 .primeiros article:nth-of-type(2) { background: var(--lima); }
@@ -284,10 +284,10 @@ body.palco #progresso, body.palco #aviso-revisao { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
 
-.primeiros article { align-items: center; text-align: center; gap: 10px; background: var(--creme); }
-.primeiros small { font-size: 32px; line-height: 1.1; text-wrap: balance; }
-.primeiros strong { font-size: 40px; }
-.primeiros .valor { font-size: 44px; }
+.primeiros article { align-items: center; text-align: center; gap: 22px; background: var(--coral); }
+.primeiros small { font-size: 46px; line-height: 1.1; color: var(--tinta); }
+.primeiros strong { font-size: 60px; line-height: 1.06; text-wrap: balance; }
+.primeiros .valor { font-size: 66px; }
 
 /* intensivo sim: acesso gratuito */
 .chamada em { font-style: normal; color: var(--lima); }
