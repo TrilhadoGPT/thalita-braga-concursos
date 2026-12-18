@@ -170,3 +170,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(179, 38, 30, .16);
   * { transition: none !important; }
 }
 .nb { white-space: nowrap; }
+[hidden] { display: none !important; }
+.group-link { margin-top: 12px; text-decoration: none; background: var(--white); border: 1.5px solid var(--green); }
+.quando { margin-top: 16px; font: 700 1.2rem/1.2 var(--body); color: var(--green); }
+.quando + .lead { margin-top: 8px; }
