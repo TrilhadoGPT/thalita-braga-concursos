@@ -37,28 +37,46 @@ window.OFERTA = {
     ] }
   ],
 
+  // Intensivo SIM: lançamento na segunda, lote 01 na terça, valor normal depois.
+  // O valor normal é o que entra na conta da tela de valores.
+  intensivo: {
+    disciplinas: [
+      "PNAE e nutrição escolar",
+      "Gestão de UAN",
+      "Controle de estoque, bromatologia e controle higiênico-sanitário",
+      "Dietética e dietoterapia",
+      "Educação alimentar e nutricional"
+    ],
+    escada: [
+      { rotulo: "Na segunda", detalhe: "lançamento", valor: 397 },
+      { rotulo: "Na terça", detalhe: "lote 01", valor: 447 },
+      { rotulo: "Valor normal", detalhe: "", valor: 497 }
+    ]
+  },
 
+  // "Encontros ao vivo periódicos" saiu da lista; o Intensivo SIM entra na tela de valores.
   valores: [
     { nome: "NubIA, a nossa IA de rotina e cronograma", detalhe: "R$ 30 por mês", valor: 360 },
     { nome: "Apostila SUS Descomplicado", valor: 37.9 },
     { nome: "Apostila de Português", valor: 29.9 },
     { nome: "2.970 questões FGV e 991 Cesgranrio", valor: 49.9 },
     { nome: "Gravações das aulas de segunda", valor: null },
-    { nome: "Encontros ao vivo periódicos", valor: null },
     { nome: "Simulados", valor: null },
     { nome: "Radar de concursos em todo o território nacional", valor: null },
     { nome: "Suporte", valor: null, rotulo: "Exclusivo", destaque: true }
   ],
 
+  tituloPrimeiros: "Só até 23:59h de hoje",
   primeiros: [
-    { selo: "00h", quem: "Quem comprar até a meia-noite", nome: "Diretrizes e Consensos em Nutrição, comentados", rotulo: "Bônus exclusivo" }
+    { quem: "Bônus exclusivo", nome: "Diretrizes e Consensos em Nutrição, comentados", valor: 27 },
+    { quem: "Acesso gratuito", nome: "Intensivo SIM", valor: 497 }
   ],
 
   preparatorio: { nome: "Nutri360", detalhe: "preparatório de Nutrição", valor: 1497 },
 
   carimboEscolhido: 0,
   carimbos: [
-    "tudo no mesmo lugar",
+    "por tempo limitado",
     "feito para a rotina de Nutri",
     "do módulo 1 ao 25",
     "estudo com caminho",

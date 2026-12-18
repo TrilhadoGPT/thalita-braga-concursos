@@ -3,10 +3,10 @@
   const stage = document.getElementById("stage");
   const slides = [...stage.querySelectorAll(".slide")];
   const params = new URLSearchParams(location.search);
+  const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let atual = 0, passo = 0;
   let janelaNotas = null;
 
-  /* ---------- 25 módulos, montados a partir de conteudo.js ---------- */
   const novo = (tag, classe, texto) => {
     const el = document.createElement(tag);
     if (classe) el.className = classe;
@@ -18,6 +18,8 @@
     el.dataset.fx = fx;
     return el;
   };
+
+  /* ---------- 25 módulos, montados a partir de conteudo.js ---------- */
   const trilho = document.getElementById("trilho");
   const paineis = document.getElementById("paineis");
   const telaModulos = trilho.closest(".slide");
@@ -40,25 +42,25 @@
     li.dataset.ate = numero;
     paineis.append(painel);
   });
-  if (cfg.moduloExtra) {
-    const m = cfg.moduloExtra, n = cfg.blocos.length;
-    const li = revelar(novo("li", "peca"), n + 1, "subir");
-    const botao = novo("button");
-    botao.type = "button";
-    botao.append(novo("small", "", m.rotulo), novo("span", "", m.nome));
-    botao.addEventListener("click", () => irPara(slides.indexOf(telaModulos), n + 1));
-    li.append(botao);
-    li.dataset.ate = numero;
-    trilho.append(li);
-    const painel = revelar(novo("div", "painel extra"), n + 1, "painel");
-    const folha = novo("p");
-    folha.append(novo("small", "", m.rotulo), novo("strong", "", m.texto));
-    painel.append(folha);
-    paineis.append(painel);
-  }
+
+  /* ---------- Intensivo SIM: disciplinas e degraus de valor ---------- */
+  const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const doisDigitos = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const listaDisc = document.getElementById("disciplinas");
+  cfg.intensivo.disciplinas.forEach((nome, i) => {
+    const li = novo("li", "", nome);
+    li.style.setProperty("--i", i);
+    listaDisc.append(li);
+  });
+  document.querySelectorAll("[data-escada]").forEach((el) => {
+    const d = cfg.intensivo.escada[+el.dataset.escada];
+    el.querySelector("small").textContent = d.rotulo;
+    el.querySelector("em").textContent = d.detalhe;
+    const b = el.querySelector("b");
+    b.append(novo("i", "", "R$"), String(d.valor));
+  });
 
   /* ---------- produtos, valores, soma e preço ---------- */
-  const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const temValor = (v) => typeof v === "number";
   function etiquetaValor(item) {
     const el = novo("span", "valor");
@@ -66,20 +68,29 @@
     else el.append(novo("span", item.destaque ? "sem destaque" : "sem", item.rotulo || "Bônus exclusivos"));
     return el;
   }
+  // cada item com preço guarda a soma acumulada até ele: a conta sobe enquanto a lista aparece
+  let ordem = 0, acumulado = 0;
+  const somarAte = (item, el) => {
+    if (!temValor(item.valor)) return;
+    acumulado += Math.round(item.valor * 100);
+    el.dataset.acum = acumulado / 100;
+  };
   const listaValores = document.getElementById("valores");
-  let ordem = 0;
+  const telaValores = listaValores.closest(".slide");
   cfg.valores.forEach((item) => {
     const li = revelar(novo("li", "peca"), ++ordem, "subir");
     li.append(novo("span", "nome", item.nome));
     if (item.detalhe) li.append(novo("span", "detalhe", item.detalhe));
     li.append(novo("span", "fio"), etiquetaValor(item));
+    somarAte(item, li);
     listaValores.append(li);
   });
   const primeiros = document.getElementById("primeiros");
+  primeiros.append(revelar(novo("h3", "", cfg.tituloPrimeiros), ordem + 1, "subir"));
   cfg.primeiros.forEach((item) => {
     const art = revelar(novo("article", "peca"), ++ordem, "colar");
-    art.append(novo("small", "", item.quem), novo("strong", item.pendente ? "p" : "", item.nome));
-    if (!item.pendente) art.append(etiquetaValor(item));
+    art.append(novo("small", "", item.quem), novo("strong", "", item.nome), etiquetaValor(item));
+    somarAte(item, art);
     primeiros.append(art);
   });
   const ultimo = document.getElementById("item-final");
@@ -87,31 +98,39 @@
   const nomeFinal = novo("span", "nome", cfg.preparatorio.nome);
   if (cfg.preparatorio.detalhe) nomeFinal.append(novo("small", "", cfg.preparatorio.detalhe));
   ultimo.append(nomeFinal, etiquetaValor(cfg.preparatorio));
+  somarAte(cfg.preparatorio, ultimo);
 
-  // a soma conta tudo o que tem preço, em centavos para não acumular erro
-  const soma = [...cfg.valores, ...cfg.primeiros, cfg.preparatorio]
-    .filter((i) => temValor(i.valor))
-    .reduce((a, i) => a + Math.round(i.valor * 100), 0) / 100;
+  const soma = acumulado / 100;
+  telaValores.dataset.autoAte = ordem;       // o painel inteiro roda sozinho; o preço vem no clique
   const barraSoma = document.getElementById("soma");
-  barraSoma.dataset.step = ++ordem;
-  barraSoma.querySelector("b").dataset.conta = soma;
+  barraSoma.dataset.step = 1;
+  const numeroSoma = barraSoma.querySelector("b");
   document.getElementById("soma-lembrete").textContent = reais(soma);
-  const base = ++ordem;
-  document.querySelectorAll("[data-preco]").forEach((el) => (el.dataset.step = base + +el.dataset.preco));
+  document.querySelectorAll("[data-preco]").forEach((el) => (el.dataset.step = ordem + 1));
+
+  let somaAtual = 0, quadroSoma = 0, fimSoma = 0;
+  function exibirSoma(v) {
+    somaAtual = v;
+    numeroSoma.textContent = doisDigitos(v);
+  }
+  function animarSoma(alvo, rapido) {
+    cancelAnimationFrame(quadroSoma);
+    clearTimeout(fimSoma);
+    if (rapido) return exibirSoma(alvo);
+    const de = somaAtual, ini = performance.now(), dur = 420;
+    const f = (agora) => {
+      const t = Math.min(1, (agora - ini) / dur);
+      exibirSoma(de + (alvo - de) * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) quadroSoma = requestAnimationFrame(f);
+    };
+    quadroSoma = requestAnimationFrame(f);
+    fimSoma = setTimeout(() => { cancelAnimationFrame(quadroSoma); exibirSoma(alvo); }, dur + 150);
+  }
 
   /* ---------- carimbo da recapitulação ---------- */
   const carimbo = document.getElementById("carimbo-recap");
   let escolhido = (+(params.get("carimbo") ?? cfg.carimboEscolhido) || 0) % cfg.carimbos.length;
   carimbo.textContent = cfg.carimbos[escolhido];
-  function trocarCarimbo() {
-    escolhido = (escolhido + 1) % cfg.carimbos.length;
-    carimbo.textContent = cfg.carimbos[escolhido];
-    if (carimbo.classList.contains("on")) {
-      carimbo.classList.remove("on");
-      void carimbo.offsetWidth;
-      carimbo.classList.add("on");
-    }
-  }
 
   /* ---------- textura de grão e papel rasgado (semente fixa) ---------- */
   const sorteio = (s) => () => {
@@ -188,21 +207,48 @@
   // .slide usa visibility:hidden, então as medidas existem mesmo fora da tela
   stage.querySelectorAll(".papel").forEach((el, i) => rasgar(el, 101 + i * 37));
 
-  /* ---------- passos ---------- */
+  /* ---------- passos e movimentos ---------- */
   const total = (s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step));
+  // data-auto = duração (ms) do movimento que roda sozinho ao entrar na tela
+  // data-auto-ate = até que passo o movimento vai (padrão: todos); o resto continua no clique
+  const piso = (s) => (+s.dataset.auto ? +s.dataset.autoAte || total(s) : 0);
 
-  function contar(el) {
-    const alvo = +el.dataset.conta, casas = +el.dataset.casas || 0, ini = performance.now(), dur = 900;
-    const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
-    cancelAnimationFrame(el._quadro);
-    clearTimeout(el._fim);
-    const f = (agora) => {
-      const t = Math.min(1, (agora - ini) / dur);
-      el.textContent = fmt(alvo * (1 - Math.pow(1 - t, 4)));
-      if (t < 1) el._quadro = requestAnimationFrame(f);
-    };
-    el._quadro = requestAnimationFrame(f);
-    el._fim = setTimeout(() => (el.textContent = fmt(alvo)), dur + 150);
+  // cada item do movimento ganha o seu atraso, espalhados do começo ao fim da duração
+  slides.forEach((s) => {
+    const dur = +s.dataset.auto;
+    if (!dur) return;
+    const ate = piso(s), ini = 250, fim = dur - 650;
+    s.querySelectorAll("[data-step]").forEach((e) => {
+      const k = +e.dataset.step;
+      if (k <= ate) e.dataset.atraso = Math.round(ini + (ate > 1 ? ((k - 1) / (ate - 1)) * (fim - ini) : 0));
+    });
+  });
+
+  const pendentes = new Set();
+  let snaps = [], fimMov = 0;
+  function agendar(fn, ms, el) {
+    const p = { fn, el };
+    if (el) el._ag = true;
+    p.id = setTimeout(() => { pendentes.delete(p); fn(false); }, ms);
+    pendentes.add(p);
+    fimMov = Math.max(fimMov, performance.now() + ms + 300);
+  }
+  const emCurso = () => pendentes.size > 0 || performance.now() < fimMov;
+  function cancelarMovimento() {
+    pendentes.forEach((p) => { clearTimeout(p.id); if (p.el) p.el._ag = false; });
+    pendentes.clear();
+    snaps = [];
+    fimMov = 0;
+    pararPreco();
+  }
+  // termina o movimento na hora: o que faltava aparece e os números vão ao valor final
+  function completar() {
+    const lista = [...pendentes];
+    pendentes.clear();
+    lista.forEach((p) => { clearTimeout(p.id); p.fn(true); });
+    snaps.forEach((f) => f());
+    snaps = [];
+    fimMov = 0;
   }
 
   /* ---------- preço: a soma aparece grande, sem risco, e cai até o valor final ---------- */
@@ -215,7 +261,6 @@
     cancelAnimationFrame(quadroPreco);
   }
   // cada casa tem um lugar fixo: o que some na queda fica invisível, sem puxar o resto
-  const doisDigitos = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const casas = [...doisDigitos(soma)].map((c) => novo("i", /\d/.test(c) ? "casa" : "sinal", c));
   numeroPreco.replaceChildren(...casas);
   function escreverPreco(v) {
@@ -227,16 +272,18 @@
     });
     numeroPreco.setAttribute("aria-label", texto.trim());
   }
-  function derrubarPreco() {
+  function derrubarPreco(rapido) {
     const final = +numeroPreco.dataset.final;
     const chegar = () => {
       cancelAnimationFrame(quadroPreco);
       escreverPreco(final);
     };
     pararPreco();
+    if (rapido) return escreverPreco(final);
     escreverPreco(soma);
+    snaps.push(() => { pararPreco(); chegar(); });
     tempos.push(setTimeout(() => {
-      const ini = performance.now(), dur = 1800;
+      const ini = performance.now(), dur = 2200;
       const f = (agora) => {
         const t = Math.min(1, (agora - ini) / dur);
         const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -246,44 +293,60 @@
       };
       quadroPreco = requestAnimationFrame(f);
       tempos.push(setTimeout(chegar, dur + 200));
-    }, 900));
+    }, 1000));
   }
 
   /* ---------- roda 360 da abertura ---------- */
   const angulo = document.getElementById("angulo");
   const telaAbertura = angulo.closest(".slide");
   let graus = 0;
-  function girarAte(alvo) {
-    const de = graus, ini = performance.now(), dur = 850;
+  function girarAte(alvo, dur) {
+    const de = graus, ini = performance.now();
     cancelAnimationFrame(girarAte.q);
     clearTimeout(girarAte.t);
+    if (!dur) { graus = alvo; angulo.textContent = alvo + "°"; return; }
     const f = (agora) => {
       const t = Math.min(1, (agora - ini) / dur);
-      graus = de + (alvo - de) * (1 - Math.pow(1 - t, 3));
+      graus = de + (alvo - de) * t;
       angulo.textContent = Math.round(graus) + "°";
       if (t < 1) girarAte.q = requestAnimationFrame(f);
     };
     girarAte.q = requestAnimationFrame(f);
     girarAte.t = setTimeout(() => { graus = alvo; angulo.textContent = alvo + "°"; }, dur + 150);
   }
+  function rodaAte(alvo, dur) {
+    telaAbertura.style.setProperty("--dur-arco", dur + "ms");
+    telaAbertura.style.setProperty("--passo", alvo / 90);
+    girarAte(alvo, dur);
+  }
+  function entrarRoda(rapido) {
+    rodaAte(0, 0);
+    void telaAbertura.offsetWidth;
+    if (rapido) return rodaAte(360, 0);
+    agendar((r) => rodaAte(360, r ? 0 : 2500), 350);
+    snaps.push(() => rodaAte(360, 0));
+  }
 
-  function aplicar() {
+  function ligar(e, rapido) {
+    e._ag = false;
+    e.classList.add("on");
+    if (e === preco) derrubarPreco(rapido);
+    if (e.dataset.acum !== undefined) animarSoma(+e.dataset.acum, rapido);
+  }
+
+  function aplicar(rapido) {
     const s = slides[atual];
     s.querySelectorAll("[data-step]").forEach((e) => {
       const deve = +e.dataset.step <= passo;
-      const estava = e.classList.contains("on");
-      e.classList.toggle("on", deve);
-      if (e === preco && !deve) pararPreco();
-      if (deve && !estava) {
-        if (e === preco) derrubarPreco();
-        const n = e.matches("[data-conta]") ? e : e.querySelector("[data-conta]");
-        if (n) contar(n);
+      if (!deve) {
+        e.classList.remove("on");
+        if (e === preco) pararPreco();
+      } else if (!e.classList.contains("on") && !e._ag) {
+        const ms = rapido ? 0 : +e.dataset.atraso || 0;
+        if (ms) agendar((r) => ligar(e, r), ms, e);
+        else ligar(e, rapido);
       }
     });
-    if (s === telaAbertura) {
-      s.style.setProperty("--passo", passo);
-      girarAte(passo * 90);
-    }
     if (s === telaModulos) {
       [trilho, paineis].forEach((g) => [...g.children].forEach((el, n) => el.classList.toggle("ativo", n === passo - 1)));
       document.getElementById("qtd-mod").textContent = passo ? trilho.children[passo - 1].dataset.ate : 0;
@@ -298,27 +361,39 @@
 
   function irPara(i, p = 0, direcao = 0) {
     if (i < 0 || i >= slides.length) return;
-    const anterior = slides[atual], novo = slides[i];
+    cancelarMovimento();
+    const anterior = slides[atual], proximo = slides[i];
     slides.forEach((s) => s.classList.remove("atual", "saindo", "entra-frente", "entra-tras"));
-    if (anterior !== novo && direcao) {
+    if (anterior !== proximo && direcao) {
       anterior.classList.add("saindo");
-      novo.classList.add(direcao > 0 ? "entra-frente" : "entra-tras");
+      proximo.classList.add(direcao > 0 ? "entra-frente" : "entra-tras");
       clearTimeout(irPara.t);
       irPara.t = setTimeout(() => anterior.classList.remove("saindo"), 700);
     }
-    if (anterior !== novo) novo.querySelectorAll("[data-step]").forEach((e) => e.classList.remove("on"));
+    const troca = anterior !== proximo || !irPara.feita;   // a primeira entrada também conta como troca
+    irPara.feita = true;
+    if (troca) {
+      proximo.querySelectorAll("[data-step]").forEach((e) => { e.classList.remove("on"); e._ag = false; });
+      if (proximo === telaValores) exibirSoma(0);
+    }
+    // volta, atalho e endereço com passo mostram a tela pronta; a entrada normal toca o movimento
+    const rapido = reduzido || direcao < 0 || p > 0;
     atual = i;
-    passo = Math.min(p, total(novo));
-    novo.classList.add("atual");
-    aplicar();
+    passo = Math.min(Math.max(p, piso(proximo)), total(proximo));
+    proximo.classList.add("atual");
+    aplicar(rapido);
+    if (proximo === telaAbertura && troca) entrarRoda(rapido);
   }
 
   function avancar() {
-    if (passo < total(slides[atual])) { passo++; aplicar(); }
+    if (emCurso()) { completar(); return; }   // clique no meio do movimento: ele termina na hora, o avanço fica para o próximo clique
+    const fim = passo >= total(slides[atual]);
+    if (!fim) { passo++; aplicar(); }
     else if (atual < slides.length - 1) irPara(atual + 1, 0, 1);
   }
   function voltar() {
-    if (passo > 0) { passo--; aplicar(); }
+    cancelarMovimento();
+    if (passo > piso(slides[atual])) { passo--; aplicar(true); }
     else if (atual > 0) irPara(atual - 1, total(slides[atual - 1]), -1);
   }
 
@@ -441,6 +516,6 @@
   doEndereco();
   acordar();
 
-  // usado nos testes: mostra uma tela completa, sem animação
-  window.deck = { irPara, avancar, voltar, total: (i) => total(slides[i]), telas: slides.length };
+  // usado nos testes
+  window.deck = { irPara, avancar, voltar, completar, emCurso, total: (i) => total(slides[i]), telas: slides.length };
 })();
