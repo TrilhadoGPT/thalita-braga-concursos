@@ -37,8 +37,8 @@ window.OFERTA = {
     ] }
   ],
 
-  // Intensivo SIM: lançamento na segunda, lote 01 na terça, valor normal depois.
-  // O valor normal é o que entra na conta da tela de valores.
+  // Intensivo SIM: lançamento na segunda, lote 01 na terça, R$ 497 em janeiro/27.
+  // O valor cheio (R$ 497) é o que entra na conta da tela de valores.
   intensivo: {
     disciplinas: [
       "PNAE e nutrição escolar",
@@ -50,7 +50,7 @@ window.OFERTA = {
     escada: [
       { rotulo: "Na segunda", detalhe: "lançamento", valor: 397 },
       { rotulo: "Na terça", detalhe: "lote 01", valor: 447 },
-      { rotulo: "Valor normal", detalhe: "", valor: 497 }
+      { rotulo: "Janeiro/27", detalhe: "", valor: 497 }
     ]
   },
 

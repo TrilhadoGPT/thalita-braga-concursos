@@ -54,12 +54,6 @@ ul, ol { list-style: none; }
 .titulo.verde, .corpo.verde { color: var(--verde); }
 .creme-t { color: var(--creme); }
 
-.fita { position: absolute; width: 230px; height: 72px; transform: rotate(var(--rot, 0deg)); opacity: .93; z-index: 3;
-  clip-path: polygon(2% 8%, 12% 0, 90% 4%, 100% 0, 97% 34%, 100% 62%, 96% 100%, 70% 94%, 8% 100%, 0 70%, 3% 40%); }
-.fita-lima { background: repeating-linear-gradient(115deg, rgba(255,255,255,.45) 0 5px, transparent 5px 17px), #bfdc5a; }
-.fita-coral { background: radial-gradient(circle, rgba(255,255,255,.75) 3px, transparent 4px) 0 0 / 22px 20px, #ee8d7c; }
-.fita-grade { background: repeating-linear-gradient(0deg, rgba(16,59,48,.28) 0 2px, transparent 2px 16px), repeating-linear-gradient(90deg, rgba(16,59,48,.28) 0 2px, transparent 2px 16px), #d8d3a6; }
-.fita.mini { width: 170px; height: 54px; left: calc(50% - 85px); top: -26px; --rot: -3deg; }
 
 /* tipografia */
 .titulo { font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
@@ -291,7 +285,7 @@ body.palco #progresso, body.palco #aviso-revisao { display: none; }
 
 /* intensivo sim: acesso gratuito */
 .chamada em { font-style: normal; color: var(--lima); }
-.disc-card > :not(.papel):not(.fita) { position: relative; }
+.disc-card > :not(.papel) { position: relative; }
 .disc-card h3 { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.06; padding: 74px 56px 0; color: var(--verde); text-wrap: balance; }
 .disc-card .rotulo { padding: 34px 56px 0; font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 32px; letter-spacing: .03em; color: #b4402f; }
 .disc { padding: 24px 56px 0; gap: 24px; }
@@ -404,12 +398,26 @@ body.movel .cta-checkout { left: 90px; top: 1010px; width: 900px; height: 150px;
 
 /* v4a: setas do celular no lugar da barra de controle */
 .nome-bloco { display: none; }
-.seta { display: none; }
-body.movel #hud { display: none; }
-body.movel .seta { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); width: 68px; height: 68px; z-index: 30; display: grid; place-items: center; padding: 0; border: 1px solid rgba(243,233,208,.38); border-radius: 50%; background: rgba(6, 24, 19, .42); color: var(--creme); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: opacity .25s, background-color .25s, transform .15s; }
+#hud { display: none; }
+.seta { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); width: 68px; height: 68px; z-index: 30; display: grid; place-items: center; padding: 0; border: 1px solid rgba(243,233,208,.38); border-radius: 50%; background: rgba(6, 24, 19, .42); color: var(--creme); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: opacity .25s, background-color .25s, transform .15s; }
+#seta-voltar { left: 16px; }
+#seta-avancar { right: 16px; }
+.seta svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.seta:active { transform: scale(.92); background: rgba(205, 238, 85, .35); }
+.seta:disabled { opacity: .18; pointer-events: none; }
+.seta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+/* v4a: controle igual no desktop e no celular */
+#seta-voltar { left: 24px; }
+#seta-avancar { right: 24px; }
+body.quieto:not(.movel) .seta { opacity: 0; pointer-events: none; }
 body.movel #seta-voltar { left: 16px; }
 body.movel #seta-avancar { right: 16px; }
-.seta svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-body.movel .seta:active { transform: scale(.92); background: rgba(205, 238, 85, .35); }
-body.movel .seta:disabled { opacity: .18; pointer-events: none; }
-.seta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+/* v4a: prazo do Intensivo SIM ao lado do título do card */
+.disc-card .disc-topo { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 58px 48px 0 56px; }
+.disc-card .disc-topo h3 { flex: 1; padding: 0; font-size: 54px; }
+.selo-prazo { flex: none; display: flex; flex-direction: column; align-items: center; padding: 14px 24px 16px; border-radius: 26px; background: var(--coral); color: var(--tinta); font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 50px; line-height: 1; letter-spacing: .02em; outline: 3px dashed var(--branco); outline-offset: -9px; box-shadow: 0 12px 20px rgba(0,0,0,.25); transform: rotate(-4deg); }
+.selo-prazo small { font-size: 30px; letter-spacing: .06em; }
+body.movel .disc-card .disc-topo { padding: 62px 52px 0 56px; }
+body.movel .disc-card .disc-topo h3 { font-size: 56px; }
