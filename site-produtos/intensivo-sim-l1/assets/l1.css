@@ -31,6 +31,17 @@ html { scroll-behavior: smooth; }
 .cartoes h3 { margin-bottom: .5rem; }
 .selo { display: inline-block; margin-bottom: .8rem; padding: .3rem .6rem; background: var(--ink); color: var(--paper); font: 700 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
+/* valores: a linha do lote atual é um bloco laranja.
+   O style.css pintava o texto dela de azul, e sobre a dobra azul ela sumia. */
+.l1 .dark .ladder { margin: 1.4rem 0 1.2rem; }
+.l1 .dark .ladder th, .l1 .dark .ladder td { padding: 1.05rem .9rem; vertical-align: middle; }
+.l1 .dark .ladder thead th { padding-block: 0 .7rem; }
+.l1 .dark .ladder td { white-space: nowrap; word-spacing: -.3em; font-size: 1.3rem; }
+.l1 .dark .ladder tr.hot { background: var(--lime); }
+.l1 .dark .ladder tr.hot th, .l1 .dark .ladder tr.hot td { color: var(--ink); border-bottom: 0; }
+.l1 .dark .ladder tr.hot th { font-size: 1.15rem; line-height: 1.3; }
+.l1 .dark .ladder tr.hot td { font-size: clamp(2.1rem, 10vw, 3rem); letter-spacing: -.04em; line-height: 1; }
+
 /* fecho com o valor */
 .fecho { margin-top: 2.5rem; max-width: none !important; padding: 1.6rem 1.4rem !important; }
 .fecho .valor { font: 700 clamp(3.4rem, 14vw, 5.5rem)/1 var(--mono); letter-spacing: -.07em; margin: .2rem 0 1.2rem; }
