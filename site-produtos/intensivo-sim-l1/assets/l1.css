@@ -1,0 +1,45 @@
+/* Intensivo SIM · lote 1. Complementa o style.css de /intensivo-sim-cadastro. */
+html { scroll-behavior: smooth; }
+.l1 [id] { scroll-margin-top: 0; }
+
+.l1 .hero .lockup-img { height: clamp(3.2rem, 8vw, 5.2rem); margin-bottom: 2rem; }
+.l1 .hero h1 { max-width: 18ch; }
+.l1 .hero .lead { font-size: 1.2em; }
+.l1 .hero { min-height: min(88svh, 46rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.l1 .hero .action { align-self: stretch; }
+
+.l1 .block .eyebrow { margin-bottom: .9rem; }
+
+/* números da prova */
+.numeros { display: grid; gap: 1.6rem; margin-top: 1.6rem; }
+.numeros li { border-top: var(--rule); padding-top: 1rem; }
+.numeros strong { display: block; margin-bottom: .5rem; color: var(--accent); font: 700 clamp(4.5rem, 14vw, 8rem)/.95 var(--mono); letter-spacing: -.06em; }
+.numeros span { display: block; max-width: 22ch; }
+
+/* semana */
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.25rem, 1.2vw, .8rem); margin-top: 2.2rem; padding-right: 6px; }
+.semana li { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 4.8rem; border: var(--rule); font: 600 clamp(.72rem, 2.6vw, 1.1rem)/1.2 var(--mono); text-transform: uppercase; }
+.semana li.qui { background: var(--lime); border-color: var(--lime); color: var(--ink); box-shadow: 5px 5px var(--paper); }
+.semana li.qui b { font-size: 1.25em; }
+.semana small { font-size: .62rem; letter-spacing: .04em; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+.etiquetas li { border: 1px solid currentColor; padding: .45rem .8rem; font: 700 .78rem/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+
+/* bônus e professoras */
+.cartoes { display: grid; gap: 1.6rem; margin-top: 2rem; }
+.cartoes .sheet { max-width: none; padding: 1.4rem 1.5rem; }
+.cartoes h3 { margin-bottom: .5rem; }
+.selo { display: inline-block; margin-bottom: .8rem; padding: .3rem .6rem; background: var(--ink); color: var(--paper); font: 700 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+/* fecho com o valor */
+.fecho { margin-top: 2.5rem; max-width: none !important; padding: 1.6rem 1.4rem !important; }
+.fecho .valor { font: 700 clamp(3.4rem, 14vw, 5.5rem)/1 var(--mono); letter-spacing: -.07em; margin: .2rem 0 1.2rem; }
+.fecho .valor small { font-size: .42em; letter-spacing: 0; margin-right: .5em; vertical-align: .9em; }
+.fecho .cta { width: 100%; min-height: 60px; font-size: 1.15rem; }
+.fecho .garantia { margin-top: 1.2rem; font-size: .95rem; color: var(--muted); }
+
+@media (min-width: 40rem) {
+  .numeros { grid-template-columns: 1fr 1.15fr 1.15fr; gap: 2rem; }
+  .cartoes.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cartoes.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 56rem; }
+}
